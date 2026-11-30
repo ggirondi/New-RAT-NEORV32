@@ -19,7 +19,11 @@ Options
   --style fastx         use the RAT authors' allocator instead of -ffixed-x (needs their clang:
                         --cc ~/rat_orig/build/bin/clang --opt=-O0 --style fastx)
 
-Needs GHDL (sudo apt install ghdl) for the simulations.
+  --emulator            run the programs in the Unicorn CPU emulator (tools/uc_run.py) instead of
+                        GHDL: for long benchmarks (cifar10). Exact instruction counts, profile and
+                        PASS/FAIL, but no cycle counts (pip install unicorn pyelftools)
+
+Needs GHDL (sudo apt install ghdl) for the simulations, or Unicorn with --emulator.
 """
 import argparse
 import csv
@@ -117,6 +121,15 @@ def simulate(bench, nv, work, c, trace=False, timeout=None):
             "pass": ok}, out
 
 
+def emulate(bench, blocks=False):
+    import uc_run
+    r = uc_run.run(os.path.join(bench, "main.elf"), blocks=blocks, quiet=True)
+    if r["checksum"] is None:
+        return None, "\n".join(r["lines"]), None
+    return {"checksum": r["checksum"], "cycles": None, "instructions": r["instructions"],
+            "pass": r["pass"]}, "\n".join(r["lines"]), r["blocks"]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("bench")
@@ -132,6 +145,7 @@ def main():
     ap.add_argument("--results", default=os.path.join(ROOT, "results"))
     ap.add_argument("--build-timeout", type=int, default=300, help="seconds per build (default 300)")
     ap.add_argument("--sim-timeout", type=int, default=1800, help="seconds per simulation (default 1800)")
+    ap.add_argument("--emulator", action="store_true", help="Unicorn instead of GHDL (no cycle counts)")
     a = ap.parse_args()
 
     bench = os.path.abspath(a.bench)
@@ -159,7 +173,13 @@ def main():
     for f in ("main.elf", "neorv32_imem_image.vhd", "kernel_rat.dis"):
         shutil.copy(os.path.join(bench, f), refdir)
     trace = None
-    if not a.build_only:
+    if a.emulator and not a.build_only:
+        print(f"[{name}] reference run in the emulator", flush=True)
+        ref, log, blocks = emulate(bench, blocks=True)
+        if not ref or not ref["pass"]:
+            sys.exit("reference run did not PASS:\n" + log)
+        prof = pt.profile_blocks(blocks, os.path.join(refdir, "main.elf"), func)
+    elif not a.build_only:
         print(f"[{name}] reference simulation with trace", flush=True)
         ref, log = simulate(bench, nv, work, c, trace=True, timeout=a.sim_timeout)
         if ref == "timeout" or not ref or not ref["pass"]:
@@ -172,7 +192,8 @@ def main():
             sys.exit(f"--build-only needs the reference trace at {trace} (simulate the reference "
                      f"image once in Vivado with the tracer on and copy the log there)")
         ref = None
-    prof = pt.profile(trace, os.path.join(refdir, "main.elf"), func)
+    if not (a.emulator and not a.build_only):
+        prof = pt.profile(trace, os.path.join(refdir, "main.elf"), func)
     share = 100 * prof["per_func"][func] / prof["total"]
     keep_fp = "O0" in a.opt          # at -O0 the frame pointer s0 is required
     cand = pt.candidates(prof["table"], nargs, a.order, keep_fp)
@@ -211,7 +232,10 @@ def main():
         row.update(kernel_instr_static=kn, regs_used=len(regs), stack_ops_static=stack,
                    regs_list=" ".join(regs))
         if not a.build_only:
-            r, log = simulate(bench, nv, work, c, timeout=a.sim_timeout)
+            if a.emulator:
+                r, log, _ = emulate(bench)
+            else:
+                r, log = simulate(bench, nv, work, c, timeout=a.sim_timeout)
             if os.path.exists(os.path.join(work, "sim.log")):
                 shutil.copy(os.path.join(work, "sim.log"), pdir)      # keep what the program printed
             if r == "timeout":
@@ -228,8 +252,12 @@ def main():
                   f"{'timed out' if row['status'] == 'sim_timeout' else 'gave no result'}", flush=True)
             continue
         cyc = row.get("cycles")
+        ins = row.get("instructions")
         extra = "" if cyc is None or ref is None else \
             f", {cyc} cycles ({100 * (cyc / ref['cycles'] - 1):+.1f}%), {'PASS' if row['pass'] else 'FAIL'}"
+        if cyc is None and ins and ref:
+            extra = f", {ins} instructions ({100 * (ins / ref['instructions'] - 1):+.1f}%), " \
+                    f"{'PASS' if row['pass'] else 'FAIL'}"
         print(f"[{name}] pool {n:2d} ({names}): {len(regs)} registers used, {stack} stack ops{extra}",
               flush=True)
 
@@ -254,6 +282,9 @@ def main():
                 continue
             cyc = r.get("cycles")
             d = f"{100 * (cyc / rc - 1):+.1f}%" if cyc and rc else ""
+            ri, ins = ref and ref["instructions"], r.get("instructions")
+            if not cyc and ins and ri:
+                d = f"{100 * (ins / ri - 1):+.1f}% (instr.)"
             res = "" if r.get("pass") in (None, "") else ("PASS" if r["pass"] else "FAIL")
             f.write(f"| {r['pool']} | {r['pool_regs']} | {r['regs_used']} | {r['stack_ops_static']} | "
                     f"{cyc or ''} | {d} | {r.get('instructions') or ''} | {res} |\n")

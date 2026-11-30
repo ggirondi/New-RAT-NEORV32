@@ -8,7 +8,7 @@
 #   e.g.     ref=bench/dijkstra=-  lu6=bench/dijkstra=results/dijkstra_least-used/pool6/flags.txt
 #
 # Every unit is its benchmark (bench.c + kernel.c) compiled with its own flags; all its symbols
-# are renamed u<k>_..., so several builds of the same benchmark, or different benchmarks, live
+# are renamed u<k>_... (except weak ones, which the units share), so several builds of the same benchmark, or different benchmarks, live
 # side by side. The units run one after the other with the same seed and run count, each from a
 # freshly reset processor (see fi_main.c), each printing FIUNIT / FIBENCH / FI ... / FISUM.
 #
@@ -84,7 +84,8 @@ for spec in "$@"; do
   done
   # one object per unit, every symbol it defines renamed u<k>_...
   riscv-none-elf-ld -r -o "$U/unit.o" $OBJS
-  riscv-none-elf-nm -g --defined-only "$U/unit.o" | awk -v p="u${k}_" '{print $3, p $3}' > "$U/rename.txt"
+  # weak symbols (type W/V) are not renamed: all units share one copy (e.g. cifar10's weights)
+  riscv-none-elf-nm -g --defined-only "$U/unit.o" | awk -v p="u${k}_" '$2 != "W" && $2 != "V" {print $3, p $3}' > "$U/rename.txt"
   riscv-none-elf-objcopy --redefine-syms="$U/rename.txt" "$U/unit.o"
   UNIT_OBJS="$UNIT_OBJS $U/unit.o"
   DECL="${DECL}extern const char *u${k}_bench_name; void u${k}_bench_init(void); void u${k}_bench_run(void); int u${k}_bench_check(void);

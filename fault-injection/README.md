@@ -22,6 +22,7 @@ fault-injection/
     pathfinder/        Rodinia Pathfinder (pathfinder_kernel)
     matrix1/ jfdctint/ bsort/    TACLeBench WCET programs, original sources unchanged
     multiply/ dijkstra/ dhrystone/   stand-alone NEORV32 programs (legacy port, see section 2)
+    cifar10/           CIFAR-10 CNN of the CMSIS-NN example (network of the RAT TNS 2023 paper)
   tools/
     rat_build.sh       build one benchmark; RAT flags apply to its critical file only
     app.mk             NEORV32 makefile wrapper (memory sizes, reserved RAM for the injector)
@@ -30,6 +31,7 @@ fault-injection/
     profile_trace.py   profile an instruction trace, choose the pool, print -ffixed-x flags
     regs_used.py       list the registers used in the compiled critical function
     sweep.py           pool-size sweep (build + simulate every pool size)
+    uc_run.py          run a program in the Unicorn CPU emulator (long benchmarks, sweep --emulator)
     mem_report.py      memory use of every build in a sweep (code, stack frame, program size)
     fi_main.c          the fault injector (runs on the processor)
     fi_campaign.sh     build (and, in simulation, run) a campaign
@@ -116,6 +118,15 @@ that pool.
   | multiply (50x50 integer matrices) | `-413347274 Done_Done` | 3.73 M | 32 KB / 16 KB |
   | dijkstra (7-node graph) | `12: 0 3\|53: 1 6 4\|...\|41: 6 2 Done_Done` | 163 k | 32 KB / 8 KB |
   | dhrystone 2.1 (100 iterations) | `5,1,7,2,18,5,13,7,1 Done_Done` | 345 k | 32 KB / 16 KB |
+
+- `cifar10`: the CIFAR-10 CNN of the CMSIS-NN 5.7.0 example (3 convolutions, 3 max-pools, 1 fully
+  connected layer, int8), the network of the RAT TNS 2023 paper, with RAT on its first convolution
+  (`arm_convolve_HWC_q7_RGB`) as in the paper. CMSIS-NN runs its plain C code (no Arm DSP
+  instructions on RISC-V). One inference is 92 million instructions, about 480 million cycles:
+  too long for GHDL, so its sweep runs in the Unicorn emulator
+  (`python3 tools/sweep.py bench/cifar10 $NV --emulator`, after `pip install unicorn pyelftools`),
+  which gives exact instruction counts, the register profile and PASS/FAIL, but no cycle counts.
+  See `bench/cifar10/README.txt`.
 
   Programs that need an RTOS, interrupts or other peripherals (e.g. the Thread-Metric suite) are
   not suitable.

@@ -105,6 +105,50 @@ def profile(trace, elf, crit=None, nm="riscv-none-elf-nm"):
     return {"total": total, "per_func": per_func, "crit": crit, "table": table, "crit_span": span}
 
 
+def profile_blocks(blocks, elf, crit=None, objdump="riscv-none-elf-objdump", nm="riscv-none-elf-nm"):
+    """Same result as profile(), from the executed basic blocks of an emulator run
+    (tools/uc_run.py): {(address, size): times executed}. Exact, and fast for long programs."""
+    addrs, names = load_symbols(elf, nm)
+    dis = subprocess.run([objdump, "-d", "-M", "numeric,no-aliases", elf], capture_output=True,
+                         text=True, check=True).stdout
+    ins = {}
+    for line in dis.splitlines():
+        m = re.match(r"^\s*([0-9a-f]+):\s+([0-9a-f]{8})\s+(\S+)\s*(.*)$", line)
+        if m:
+            ins[int(m.group(1), 16)] = (m.group(3), m.group(4))
+    execs = collections.Counter()
+    for (a0, size), n in blocks.items():
+        for pc in range(a0, a0 + size, 4):
+            execs[pc] += n
+    per_func = collections.Counter()
+    reads = {"all": collections.Counter(), "crit": collections.Counter()}
+    writes = {"all": collections.Counter(), "crit": collections.Counter()}
+    fn_of = {}
+    for pc, n in execs.items():
+        i = bisect.bisect_right(addrs, pc) - 1
+        fn = names[i] if i >= 0 else "?"
+        fn_of[pc] = fn
+        per_func[fn] += n
+    total = sum(per_func.values())
+    crit = crit or per_func.most_common(1)[0][0]
+    for pc, n in execs.items():
+        if pc not in ins:
+            continue
+        mnem, operands = ins[pc]
+        regs = [int(r) for r in REG.findall(operands)]
+        if not regs:
+            continue
+        rd, rs = (None, regs) if NO_RD.match(mnem) else (regs[0], regs[1:])
+        for scope in (("all", "crit") if fn_of[pc] == crit else ("all",)):
+            if rd is not None:
+                writes[scope][rd] += n
+            for r in rs:
+                reads[scope][r] += n
+    table = [(x, ABI[x], reads["all"][x], writes["all"][x], reads["crit"][x], writes["crit"][x],
+              FIXED_ROLE.get(x, "")) for x in range(32)]
+    return {"total": total, "per_func": per_func, "crit": crit, "table": table, "crit_span": 0}
+
+
 def candidates(table, nargs, order="least-used", keep_fp=False):
     """Registers that may go in the pool, in the order they are added to it."""
     nr = never_reserve(nargs, keep_fp)
