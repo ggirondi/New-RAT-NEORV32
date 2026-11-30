@@ -1,0 +1,1 @@
+-ffixed-x5 -ffixed-x6 -ffixed-x9 -ffixed-x15 -ffixed-x16 -ffixed-x18 -ffixed-x19 -ffixed-x22 -ffixed-x23 -ffixed-x24 -ffixed-x27

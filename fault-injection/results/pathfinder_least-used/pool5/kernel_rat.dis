@@ -1,0 +1,73 @@
+
+bench/pathfinder/kernel_rat.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text.pathfinder_kernel:
+
+00000000 <pathfinder_kernel>:
+   0:	fe010113          	addi	sp,sp,-32
+   4:	00a12023          	sw	a0,0(sp)
+   8:	00068513          	mv	a0,a3
+   c:	fff58693          	addi	a3,a1,-1
+  10:	00d12423          	sw	a3,8(sp)
+  14:	fff60693          	addi	a3,a2,-1
+  18:	01812c23          	sw	s8,24(sp)
+  1c:	01b12823          	sw	s11,16(sp)
+  20:	01712e23          	sw	s7,28(sp)
+  24:	01912a23          	sw	s9,20(sp)
+  28:	00060d93          	mv	s11,a2
+  2c:	00000c13          	li	s8,0
+  30:	00d12623          	sw	a3,12(sp)
+
+00000034 <.L2>:
+  34:	00812683          	lw	a3,8(sp)
+  38:	08dc5463          	bge	s8,a3,c0 <.L1>
+  3c:	00012683          	lw	a3,0(sp)
+  40:	002d9393          	slli	t2,s11,0x2
+  44:	00050593          	mv	a1,a0
+  48:	007683b3          	add	t2,a3,t2
+  4c:	00000693          	li	a3,0
+  50:	0540006f          	j	a4 <.L9>
+
+00000054 <.L7>:
+  54:	0005ab83          	lw	s7,0(a1)
+  58:	00068863          	beqz	a3,68 <.L3>
+  5c:	ffc5ac83          	lw	s9,-4(a1)
+  60:	017cd463          	bge	s9,s7,68 <.L3>
+  64:	000c8b93          	mv	s7,s9
+
+00000068 <.L3>:
+  68:	00c12c83          	lw	s9,12(sp)
+  6c:	0196d863          	bge	a3,s9,7c <.L5>
+  70:	0045ac83          	lw	s9,4(a1)
+  74:	017cd463          	bge	s9,s7,7c <.L5>
+  78:	000c8b93          	mv	s7,s9
+
+0000007c <.L5>:
+  7c:	00269c93          	slli	s9,a3,0x2
+  80:	01970cb3          	add	s9,a4,s9
+  84:	01912223          	sw	s9,4(sp)
+  88:	0003ac83          	lw	s9,0(t2)
+  8c:	00168693          	addi	a3,a3,1
+  90:	00438393          	addi	t2,t2,4
+  94:	017c8bb3          	add	s7,s9,s7
+  98:	00412c83          	lw	s9,4(sp)
+  9c:	00458593          	addi	a1,a1,4
+  a0:	017ca023          	sw	s7,0(s9)
+
+000000a4 <.L9>:
+  a4:	fac6c8e3          	blt	a3,a2,54 <.L7>
+  a8:	00070693          	mv	a3,a4
+  ac:	001c0c13          	addi	s8,s8,1
+  b0:	00050713          	mv	a4,a0
+  b4:	00cd8db3          	add	s11,s11,a2
+  b8:	00068513          	mv	a0,a3
+  bc:	f79ff06f          	j	34 <.L2>
+
+000000c0 <.L1>:
+  c0:	01c12b83          	lw	s7,28(sp)
+  c4:	01812c03          	lw	s8,24(sp)
+  c8:	01412c83          	lw	s9,20(sp)
+  cc:	01012d83          	lw	s11,16(sp)
+  d0:	02010113          	addi	sp,sp,32
+  d4:	00008067          	ret

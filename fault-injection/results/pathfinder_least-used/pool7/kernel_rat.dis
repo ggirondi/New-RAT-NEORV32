@@ -1,0 +1,73 @@
+
+bench/pathfinder/kernel_rat.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text.pathfinder_kernel:
+
+00000000 <pathfinder_kernel>:
+   0:	fd010113          	addi	sp,sp,-48
+   4:	03612423          	sw	s6,40(sp)
+   8:	03712223          	sw	s7,36(sp)
+   c:	01912e23          	sw	s9,28(sp)
+  10:	01b12c23          	sw	s11,24(sp)
+  14:	00a12423          	sw	a0,8(sp)
+  18:	03512623          	sw	s5,44(sp)
+  1c:	03812023          	sw	s8,32(sp)
+  20:	00060b13          	mv	s6,a2
+  24:	00068513          	mv	a0,a3
+  28:	00000b93          	li	s7,0
+  2c:	fff58d93          	addi	s11,a1,-1
+  30:	fff60c93          	addi	s9,a2,-1
+
+00000034 <.L2>:
+  34:	09bbd263          	bge	s7,s11,b8 <.L1>
+  38:	00812683          	lw	a3,8(sp)
+  3c:	002b1393          	slli	t2,s6,0x2
+  40:	00050593          	mv	a1,a0
+  44:	007683b3          	add	t2,a3,t2
+  48:	00000693          	li	a3,0
+  4c:	0500006f          	j	9c <.L9>
+
+00000050 <.L7>:
+  50:	0005aa83          	lw	s5,0(a1)
+  54:	00068863          	beqz	a3,64 <.L3>
+  58:	ffc5ac03          	lw	s8,-4(a1)
+  5c:	015c5463          	bge	s8,s5,64 <.L3>
+  60:	000c0a93          	mv	s5,s8
+
+00000064 <.L3>:
+  64:	0196d863          	bge	a3,s9,74 <.L5>
+  68:	0045ac03          	lw	s8,4(a1)
+  6c:	015c5463          	bge	s8,s5,74 <.L5>
+  70:	000c0a93          	mv	s5,s8
+
+00000074 <.L5>:
+  74:	00269c13          	slli	s8,a3,0x2
+  78:	01870c33          	add	s8,a4,s8
+  7c:	01812623          	sw	s8,12(sp)
+  80:	0003ac03          	lw	s8,0(t2)
+  84:	00168693          	addi	a3,a3,1
+  88:	00438393          	addi	t2,t2,4
+  8c:	015c0ab3          	add	s5,s8,s5
+  90:	00c12c03          	lw	s8,12(sp)
+  94:	00458593          	addi	a1,a1,4
+  98:	015c2023          	sw	s5,0(s8)
+
+0000009c <.L9>:
+  9c:	fac6cae3          	blt	a3,a2,50 <.L7>
+  a0:	00070693          	mv	a3,a4
+  a4:	001b8b93          	addi	s7,s7,1
+  a8:	00050713          	mv	a4,a0
+  ac:	00cb0b33          	add	s6,s6,a2
+  b0:	00068513          	mv	a0,a3
+  b4:	f81ff06f          	j	34 <.L2>
+
+000000b8 <.L1>:
+  b8:	02c12a83          	lw	s5,44(sp)
+  bc:	02812b03          	lw	s6,40(sp)
+  c0:	02412b83          	lw	s7,36(sp)
+  c4:	02012c03          	lw	s8,32(sp)
+  c8:	01c12c83          	lw	s9,28(sp)
+  cc:	01812d83          	lw	s11,24(sp)
+  d0:	03010113          	addi	sp,sp,48
+  d4:	00008067          	ret

@@ -1,0 +1,68 @@
+
+bench/pathfinder/kernel_rat.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text.pathfinder_kernel:
+
+00000000 <pathfinder_kernel>:
+   0:	fe010113          	add	sp,sp,-32
+   4:	fff58793          	add	a5,a1,-1
+   8:	00f12c23          	sw	a5,24(sp)
+   c:	fff60793          	add	a5,a2,-1
+  10:	00a12823          	sw	a0,16(sp)
+  14:	00060293          	mv	t0,a2
+  18:	00068513          	mv	a0,a3
+  1c:	00012623          	sw	zero,12(sp)
+  20:	00f12e23          	sw	a5,28(sp)
+
+00000024 <.L2>:
+  24:	01812783          	lw	a5,24(sp)
+  28:	00c12683          	lw	a3,12(sp)
+  2c:	08f6d863          	bge	a3,a5,bc <.L1>
+  30:	01012783          	lw	a5,16(sp)
+  34:	00229593          	sll	a1,t0,0x2
+  38:	00050693          	mv	a3,a0
+  3c:	00b785b3          	add	a1,a5,a1
+  40:	00000793          	li	a5,0
+  44:	0540006f          	j	98 <.L9>
+
+00000048 <.L7>:
+  48:	0006a803          	lw	a6,0(a3)
+  4c:	00078863          	beqz	a5,5c <.L3>
+  50:	ffc6a883          	lw	a7,-4(a3)
+  54:	0108d463          	bge	a7,a6,5c <.L3>
+  58:	00088813          	mv	a6,a7
+
+0000005c <.L3>:
+  5c:	01c12883          	lw	a7,28(sp)
+  60:	0117d863          	bge	a5,a7,70 <.L5>
+  64:	0046a883          	lw	a7,4(a3)
+  68:	0108d463          	bge	a7,a6,70 <.L5>
+  6c:	00088813          	mv	a6,a7
+
+00000070 <.L5>:
+  70:	00279893          	sll	a7,a5,0x2
+  74:	011708b3          	add	a7,a4,a7
+  78:	01112a23          	sw	a7,20(sp)
+  7c:	0005a883          	lw	a7,0(a1)
+  80:	00178793          	add	a5,a5,1
+  84:	00458593          	add	a1,a1,4
+  88:	01088833          	add	a6,a7,a6
+  8c:	01412883          	lw	a7,20(sp)
+  90:	00468693          	add	a3,a3,4
+  94:	0108a023          	sw	a6,0(a7)
+
+00000098 <.L9>:
+  98:	fac7c8e3          	blt	a5,a2,48 <.L7>
+  9c:	00c12783          	lw	a5,12(sp)
+  a0:	00c282b3          	add	t0,t0,a2
+  a4:	00178793          	add	a5,a5,1
+  a8:	00f12623          	sw	a5,12(sp)
+  ac:	00070793          	mv	a5,a4
+  b0:	00050713          	mv	a4,a0
+  b4:	00078513          	mv	a0,a5
+  b8:	f6dff06f          	j	24 <.L2>
+
+000000bc <.L1>:
+  bc:	02010113          	add	sp,sp,32
+  c0:	00008067          	ret

@@ -1,0 +1,12 @@
+/path/to/neorv32-main/rtl/core/neorv32_cpu.vhd:150:5:@0ms:(assertion note): [NEORV32] CPU ISA: rv32imx_zicntr_zicsr_zifencei
+/path/to/neorv32-main/rtl/core/neorv32_cpu.vhd:193:5:@0ms:(assertion note): [NEORV32] CPU tuning options: fast_mul rf_arch=sram_sync 
+/path/to/neorv32-main/rtl/core/neorv32_imem_rom.vhd:42:3:@0ms:(assertion note): [NEORV32] Using default IMEM ROM component (16384 bytes).
+/path/to/neorv32-main/rtl/core/neorv32_dmem_ram.vhd:40:3:@0ms:(assertion note): [NEORV32] Using default DMEM RAM component (8192 bytes).
+/path/to/neorv32-main/rtl/core/neorv32_top.vhd:379:5:@0ms:(assertion note): [NEORV32] The NEORV32 RISC-V Processor (v01.13.00.04), github.com/stnolting/neorv32
+/path/to/neorv32-main/rtl/core/neorv32_top.vhd:388:5:@0ms:(assertion note): [NEORV32] Processor Configuration: CPU (single-core) IMEM-ROM DMEM CLINT UART0 WDT SYSINFO 
+/path/to/neorv32-main/rtl/core/neorv32_top.vhd:424:5:@0ms:(assertion warning): [NEORV32] Assuming this is a simulation.
+/path/to/neorv32-main/rtl/core/neorv32_top.vhd:436:5:@0ms:(assertion note): [NEORV32] BOOT_MODE_SELECT 2 - booting IMEM image
+sim/rat_tb.vhd:49:9:@15670291666664fs:(report note): UART: BENCH pathfinder
+sim/rat_tb.vhd:49:9:@178176291666664fs:(report note): UART: RESULT checksum 3516 cycles 119725 instructions 34110
+sim/rat_tb.vhd:49:9:@181902291666664fs:(report note): UART: PASS
+simulation finished @181912291666664fs

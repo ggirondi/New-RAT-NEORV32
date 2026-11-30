@@ -1,0 +1,1 @@
+-mllvm -regalloc=fastX -mllvm -funcListf=matrix1_main -mllvm -regPoolGPf=X21,X25,X26

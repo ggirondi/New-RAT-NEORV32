@@ -1,0 +1,170 @@
+
+bench/mlp/kernel_rat.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text.mlp_pool_28_to_14:
+
+00000000 <mlp_pool_28_to_14>:
+   0:	fe010113          	addi	sp,sp,-32
+   4:	01712e23          	sw	s7,28(sp)
+   8:	01b12c23          	sw	s11,24(sp)
+   c:	00a12223          	sw	a0,4(sp)
+  10:	00b12423          	sw	a1,8(sp)
+  14:	00000b93          	li	s7,0
+
+00000018 <.L2>:
+  18:	00412583          	lw	a1,4(sp)
+  1c:	002b9513          	slli	a0,s7,0x2
+  20:	00012023          	sw	zero,0(sp)
+  24:	00a58533          	add	a0,a1,a0
+
+00000028 <.L3>:
+  28:	00812583          	lw	a1,8(sp)
+  2c:	00012d83          	lw	s11,0(sp)
+  30:	00250513          	addi	a0,a0,2
+  34:	017585b3          	add	a1,a1,s7
+  38:	01b585b3          	add	a1,a1,s11
+  3c:	00b12623          	sw	a1,12(sp)
+  40:	fff54d83          	lbu	s11,-1(a0)
+  44:	ffe54583          	lbu	a1,-2(a0)
+  48:	01b58db3          	add	s11,a1,s11
+  4c:	01a54583          	lbu	a1,26(a0)
+  50:	00bd85b3          	add	a1,s11,a1
+  54:	01b54d83          	lbu	s11,27(a0)
+  58:	01b585b3          	add	a1,a1,s11
+  5c:	00c12d83          	lw	s11,12(sp)
+  60:	00258593          	addi	a1,a1,2
+  64:	4025d593          	srai	a1,a1,0x2
+  68:	00bd8023          	sb	a1,0(s11)
+  6c:	00012583          	lw	a1,0(sp)
+  70:	00158593          	addi	a1,a1,1
+  74:	00b12023          	sw	a1,0(sp)
+  78:	00012d83          	lw	s11,0(sp)
+  7c:	00e00593          	li	a1,14
+  80:	fabd94e3          	bne	s11,a1,28 <.L3>
+  84:	00bb8bb3          	add	s7,s7,a1
+  88:	0c400593          	li	a1,196
+  8c:	f8bb96e3          	bne	s7,a1,18 <.L2>
+  90:	01c12b83          	lw	s7,28(sp)
+  94:	01812d83          	lw	s11,24(sp)
+  98:	02010113          	addi	sp,sp,32
+  9c:	00008067          	ret
+
+Disassembly of section .text.mlp_forward:
+
+00000000 <mlp_forward>:
+   0:	fb010113          	addi	sp,sp,-80
+   4:	05b12423          	sw	s11,72(sp)
+   8:	05712623          	sw	s7,76(sp)
+   c:	00a12c23          	sw	a0,24(sp)
+  10:	00b12a23          	sw	a1,20(sp)
+  14:	00000d93          	li	s11,0
+
+00000018 <.L11>:
+  18:	00000537          	lui	a0,0x0
+  1c:	00050513          	mv	a0,a0
+  20:	002d9593          	slli	a1,s11,0x2
+  24:	00a585b3          	add	a1,a1,a0
+  28:	0c400513          	li	a0,196
+  2c:	02ad8bb3          	mul	s7,s11,a0
+  30:	0005a583          	lw	a1,0(a1)
+  34:	00000537          	lui	a0,0x0
+  38:	00050513          	mv	a0,a0
+  3c:	00b12623          	sw	a1,12(sp)
+  40:	00ab8533          	add	a0,s7,a0
+  44:	00a12823          	sw	a0,16(sp)
+  48:	00000513          	li	a0,0
+
+0000004c <.L8>:
+  4c:	01012b83          	lw	s7,16(sp)
+  50:	00ab8bb3          	add	s7,s7,a0
+  54:	000b8583          	lb	a1,0(s7)
+  58:	01812b83          	lw	s7,24(sp)
+  5c:	00ab8bb3          	add	s7,s7,a0
+  60:	000bcb83          	lbu	s7,0(s7)
+  64:	00150513          	addi	a0,a0,1 # 1 <mlp_forward+0x1>
+  68:	03758bb3          	mul	s7,a1,s7
+  6c:	00c12583          	lw	a1,12(sp)
+  70:	017585b3          	add	a1,a1,s7
+  74:	00b12623          	sw	a1,12(sp)
+  78:	0c400b93          	li	s7,196
+  7c:	fd7518e3          	bne	a0,s7,4c <.L8>
+  80:	1005c263          	bltz	a1,184 <.L15>
+  84:	4095d593          	srai	a1,a1,0x9
+  88:	0ff00513          	li	a0,255
+  8c:	00b54463          	blt	a0,a1,94 <.L10>
+
+00000090 <.L9>:
+  90:	0ff5f513          	zext.b	a0,a1
+
+00000094 <.L10>:
+  94:	020d8593          	addi	a1,s11,32
+  98:	02010b93          	addi	s7,sp,32
+  9c:	017585b3          	add	a1,a1,s7
+  a0:	fea58023          	sb	a0,-32(a1)
+  a4:	001d8d93          	addi	s11,s11,1
+  a8:	02000593          	li	a1,32
+  ac:	f6bd96e3          	bne	s11,a1,18 <.L11>
+  b0:	00000593          	li	a1,0
+  b4:	00012823          	sw	zero,16(sp)
+
+000000b8 <.L14>:
+  b8:	00259513          	slli	a0,a1,0x2
+  bc:	00a12c23          	sw	a0,24(sp)
+  c0:	00000537          	lui	a0,0x0
+  c4:	00259b93          	slli	s7,a1,0x2
+  c8:	00050513          	mv	a0,a0
+  cc:	00ab8533          	add	a0,s7,a0
+  d0:	00052503          	lw	a0,0(a0) # 0 <mlp_forward>
+  d4:	00559b93          	slli	s7,a1,0x5
+  d8:	00a12623          	sw	a0,12(sp)
+  dc:	00000537          	lui	a0,0x0
+  e0:	00050513          	mv	a0,a0
+  e4:	00ab8533          	add	a0,s7,a0
+  e8:	00a12e23          	sw	a0,28(sp)
+  ec:	00000513          	li	a0,0
+
+000000f0 <.L12>:
+  f0:	01c12b83          	lw	s7,28(sp)
+  f4:	02010d93          	addi	s11,sp,32
+  f8:	00ab8bb3          	add	s7,s7,a0
+  fc:	000b8b83          	lb	s7,0(s7)
+ 100:	01712423          	sw	s7,8(sp)
+ 104:	02050b93          	addi	s7,a0,32 # 20 <.L11+0x8>
+ 108:	01bb8bb3          	add	s7,s7,s11
+ 10c:	fe0bcb83          	lbu	s7,-32(s7)
+ 110:	00812d83          	lw	s11,8(sp)
+ 114:	00150513          	addi	a0,a0,1
+ 118:	037d8bb3          	mul	s7,s11,s7
+ 11c:	00c12d83          	lw	s11,12(sp)
+ 120:	017d8bb3          	add	s7,s11,s7
+ 124:	01712623          	sw	s7,12(sp)
+ 128:	02000b93          	li	s7,32
+ 12c:	fd7512e3          	bne	a0,s7,f0 <.L12>
+ 130:	01812b83          	lw	s7,24(sp)
+ 134:	01412503          	lw	a0,20(sp)
+ 138:	01750533          	add	a0,a0,s7
+ 13c:	00c12b83          	lw	s7,12(sp)
+ 140:	01752023          	sw	s7,0(a0)
+ 144:	01012503          	lw	a0,16(sp)
+ 148:	01412b83          	lw	s7,20(sp)
+ 14c:	00251513          	slli	a0,a0,0x2
+ 150:	00ab8533          	add	a0,s7,a0
+ 154:	00052503          	lw	a0,0(a0)
+ 158:	00c12b83          	lw	s7,12(sp)
+ 15c:	01755463          	bge	a0,s7,164 <.L13>
+ 160:	00b12823          	sw	a1,16(sp)
+
+00000164 <.L13>:
+ 164:	00158593          	addi	a1,a1,1
+ 168:	00a00513          	li	a0,10
+ 16c:	f4a596e3          	bne	a1,a0,b8 <.L14>
+ 170:	01012503          	lw	a0,16(sp)
+ 174:	04c12b83          	lw	s7,76(sp)
+ 178:	04812d83          	lw	s11,72(sp)
+ 17c:	05010113          	addi	sp,sp,80
+ 180:	00008067          	ret
+
+00000184 <.L15>:
+ 184:	00000593          	li	a1,0
+ 188:	f09ff06f          	j	90 <.L9>

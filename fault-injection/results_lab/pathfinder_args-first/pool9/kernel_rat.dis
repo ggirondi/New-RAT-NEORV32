@@ -1,0 +1,56 @@
+
+bench/pathfinder/kernel_rat.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text.pathfinder_kernel:
+
+00000000 <pathfinder_kernel>:
+   0:	00050313          	mv	t1,a0
+   4:	00060e13          	mv	t3,a2
+   8:	00068513          	mv	a0,a3
+   c:	00000e93          	li	t4,0
+  10:	fff58593          	add	a1,a1,-1
+  14:	fff60293          	add	t0,a2,-1
+
+00000018 <.L2>:
+  18:	06bedc63          	bge	t4,a1,90 <.L1>
+  1c:	002e1813          	sll	a6,t3,0x2
+  20:	01030833          	add	a6,t1,a6
+  24:	00050693          	mv	a3,a0
+  28:	00000793          	li	a5,0
+  2c:	0480006f          	j	74 <.L9>
+
+00000030 <.L7>:
+  30:	0006a883          	lw	a7,0(a3)
+  34:	00078863          	beqz	a5,44 <.L3>
+  38:	ffc6af03          	lw	t5,-4(a3)
+  3c:	011f5463          	bge	t5,a7,44 <.L3>
+  40:	000f0893          	mv	a7,t5
+
+00000044 <.L3>:
+  44:	0057d863          	bge	a5,t0,54 <.L5>
+  48:	0046af03          	lw	t5,4(a3)
+  4c:	011f5463          	bge	t5,a7,54 <.L5>
+  50:	000f0893          	mv	a7,t5
+
+00000054 <.L5>:
+  54:	00082383          	lw	t2,0(a6)
+  58:	00279f13          	sll	t5,a5,0x2
+  5c:	01e70f33          	add	t5,a4,t5
+  60:	011388b3          	add	a7,t2,a7
+  64:	011f2023          	sw	a7,0(t5)
+  68:	00178793          	add	a5,a5,1
+  6c:	00480813          	add	a6,a6,4
+  70:	00468693          	add	a3,a3,4
+
+00000074 <.L9>:
+  74:	fac7cee3          	blt	a5,a2,30 <.L7>
+  78:	00070793          	mv	a5,a4
+  7c:	001e8e93          	add	t4,t4,1
+  80:	00050713          	mv	a4,a0
+  84:	00ce0e33          	add	t3,t3,a2
+  88:	00078513          	mv	a0,a5
+  8c:	f8dff06f          	j	18 <.L2>
+
+00000090 <.L1>:
+  90:	00008067          	ret

@@ -1,0 +1,118 @@
+
+bench/bsort/kernel_rat.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text.bsort_Initialize:
+
+00000000 <bsort_Initialize>:
+   0:	fff00e13          	li	t3,-1
+   4:	f9b00e93          	li	t4,-101
+
+00000008 <.L2>:
+   8:	01c52023          	sw	t3,0(a0)
+   c:	fffe0e13          	add	t3,t3,-1
+  10:	00450513          	add	a0,a0,4
+  14:	ffde1ae3          	bne	t3,t4,8 <.L2>
+  18:	00000513          	li	a0,0
+  1c:	00008067          	ret
+
+Disassembly of section .text.bsort_init:
+
+00000000 <bsort_init>:
+   0:	00000537          	lui	a0,0x0
+   4:	00050513          	mv	a0,a0
+   8:	00000317          	auipc	t1,0x0
+   c:	00030067          	jr	t1 # 8 <bsort_init+0x8>
+
+Disassembly of section .text.bsort_return:
+
+00000000 <bsort_return>:
+   0:	00000e37          	lui	t3,0x0
+   4:	000e0e13          	mv	t3,t3
+   8:	18ce0e93          	add	t4,t3,396 # 18c <.L21+0x128>
+   c:	00100513          	li	a0,1
+
+00000010 <.L7>:
+  10:	00050863          	beqz	a0,20 <.L6>
+  14:	000e2503          	lw	a0,0(t3)
+  18:	004e2f03          	lw	t5,4(t3)
+  1c:	01e52533          	slt	a0,a0,t5
+
+00000020 <.L6>:
+  20:	004e0e13          	add	t3,t3,4
+  24:	ffde16e3          	bne	t3,t4,10 <.L7>
+  28:	00154513          	xor	a0,a0,1
+  2c:	00008067          	ret
+
+Disassembly of section .text.bsort_BubbleSort:
+
+00000000 <bsort_BubbleSort>:
+   0:	ff010113          	add	sp,sp,-16
+   4:	01412623          	sw	s4,12(sp)
+   8:	01512423          	sw	s5,8(sp)
+   c:	06400f13          	li	t5,100
+  10:	00100a93          	li	s5,1
+  14:	06300a13          	li	s4,99
+
+00000018 <.L13>:
+  18:	00050e13          	mv	t3,a0
+  1c:	00000e93          	li	t4,0
+  20:	00100f93          	li	t6,1
+
+00000024 <.L14>:
+  24:	000e2283          	lw	t0,0(t3)
+  28:	004e2383          	lw	t2,4(t3)
+  2c:	0053d863          	bge	t2,t0,3c <.L17>
+  30:	007e2023          	sw	t2,0(t3)
+  34:	005e2223          	sw	t0,4(t3)
+  38:	00000f93          	li	t6,0
+
+0000003c <.L17>:
+  3c:	001e8e93          	add	t4,t4,1
+  40:	014e8663          	beq	t4,s4,4c <.L19>
+  44:	004e0e13          	add	t3,t3,4
+  48:	fddf5ee3          	bge	t5,t4,24 <.L14>
+
+0000004c <.L19>:
+  4c:	000f8c63          	beqz	t6,64 <.L21>
+
+00000050 <.L15>:
+  50:	00c12a03          	lw	s4,12(sp)
+  54:	00812a83          	lw	s5,8(sp)
+  58:	00000513          	li	a0,0
+  5c:	01010113          	add	sp,sp,16
+  60:	00008067          	ret
+
+00000064 <.L21>:
+  64:	ffff0f13          	add	t5,t5,-1
+  68:	fb5f18e3          	bne	t5,s5,18 <.L13>
+  6c:	fe5ff06f          	j	50 <.L15>
+
+Disassembly of section .text.bsort_main:
+
+00000000 <bsort_main>:
+   0:	00000537          	lui	a0,0x0
+   4:	00050513          	mv	a0,a0
+   8:	00000317          	auipc	t1,0x0
+   c:	00030067          	jr	t1 # 8 <bsort_main+0x8>
+
+Disassembly of section .text.tacle_bsort_original_main:
+
+00000000 <tacle_bsort_original_main>:
+   0:	ff010113          	add	sp,sp,-16
+   4:	00112623          	sw	ra,12(sp)
+   8:	00000097          	auipc	ra,0x0
+   c:	000080e7          	jalr	ra # 8 <tacle_bsort_original_main+0x8>
+  10:	00000097          	auipc	ra,0x0
+  14:	000080e7          	jalr	ra # 10 <tacle_bsort_original_main+0x10>
+  18:	00c12083          	lw	ra,12(sp)
+  1c:	01010113          	add	sp,sp,16
+  20:	00000317          	auipc	t1,0x0
+  24:	00030067          	jr	t1 # 20 <tacle_bsort_original_main+0x20>
+
+Disassembly of section .text.tacle_output:
+
+00000000 <tacle_output>:
+   0:	00000537          	lui	a0,0x0
+   4:	00050513          	mv	a0,a0
+   8:	00008067          	ret

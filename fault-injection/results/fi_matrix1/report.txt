@@ -1,0 +1,38 @@
+
+matrix1: results/fi_matrix1/ref
+  fault-free run: 31054 cycles; 40 injections
+  VANISH       8   20.0%
+  ONA         15   37.5%
+  OMM          6   15.0%
+  UT          10   25.0%
+  HANG         1    2.5%
+  failures (OMM+UT+HANG) 17 = 42.5%   error margin at 95%: +/-15.5 points
+  failures per injected register (injections / failures):
+    ra 2/2   gp 2/1   tp 1/0   t0 1/0   t1 1/0   t2 1/0   s1 1/0   a0 2/2
+    a1 1/1   a2 3/3   a3 2/2   a4 2/2   a5 1/1   a6 2/0   a7 2/2   s2 1/0
+    s4 2/0   s5 1/0   s6 4/0   s7 1/0   s8 1/0   s9 1/0   s11 1/0   t3 2/0
+    t4 1/1   t6 1/0
+
+matrix1: results/fi_matrix1/rat6
+  fault-free run: 36698 cycles; 40 injections
+  VANISH      13   32.5%
+  ONA         11   27.5%
+  OMM          5   12.5%
+  UT           9   22.5%
+  HANG         2    5.0%
+  failures (OMM+UT+HANG) 16 = 40.0%   error margin at 95%: +/-15.5 points
+  failures per injected register (injections / failures):
+    ra 2/2   gp 2/1   tp 1/0   t0* 1/0   t1* 1/0   t2 1/1   s1* 1/0   a0 2/2
+    a1 1/1   a2 3/3   a3* 2/0   a4* 2/0   a5* 1/0   a6* 2/0   a7* 2/0   s2* 1/0
+    s4* 2/0   s5* 1/0   s6* 4/0   s7 1/1   s8 1/1   s9 1/1   s11 1/1   t3 2/2
+    t4* 1/0   t6* 1/0
+  * = hidden from the critical function by RAT: 22 injections, 0 failures
+
+Comparison (results/fi_matrix1/ref -> results/fi_matrix1/rat6)
+  failure rate 42.5% -> 40.0%, run time 31054 -> 36698 cycles (+18.2%)
+  MWTF ratio (>1 = RAT build does more work between failures): 0.90
+  same faults, outcome in reference -> RAT build:
+    fail -> ok  : 8
+    ok   -> fail: 7
+    fail -> fail: 9
+    ok   -> ok  : 16

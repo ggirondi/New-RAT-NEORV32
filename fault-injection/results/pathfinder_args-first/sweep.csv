@@ -1,0 +1,13 @@
+pool,pool_regs,status,regs_used,kernel_instr_static,stack_ops_static,cycles,instructions,pass,regs_list
+ref,all,ok,14,36,0,129755,33548,True,t0 t1 a0 a1 a2 a3 a4 a5 a6 a7 t3 t4 t5 t6
+0,-,ok,6,60,28,235805,55688,True,sp a0 a1 a2 a3 a4
+1,a5,ok,7,58,25,192529,45861,True,sp a0 a1 a2 a3 a4 a5
+2,a5 a6,ok,8,56,22,182148,43786,True,sp a0 a1 a2 a3 a4 a5 a6
+3,a5 a6 a7,ok,9,52,18,181616,43661,True,sp a0 a1 a2 a3 a4 a5 a6 a7
+4,a5 a6 a7 t0,ok,10,48,12,160043,39661,True,sp t0 a0 a1 a2 a3 a4 a5 a6 a7
+5,a5 a6 a7 t0 t1,ok,11,45,8,159570,39567,True,sp t0 t1 a0 a1 a2 a3 a4 a5 a6 a7
+6,a5 a6 a7 t0 t1 t2,ok,12,43,6,141117,35599,True,sp t0 t1 t2 a0 a1 a2 a3 a4 a5 a6 a7
+7,a5 a6 a7 t0 t1 t2 t3,ok,13,41,4,130113,33614,True,sp t0 t1 t2 a0 a1 a2 a3 a4 a5 a6 a7 t3
+8,a5 a6 a7 t0 t1 t2 t3 t4,ok,14,39,2,129918,33581,True,sp t0 t1 t2 a0 a1 a2 a3 a4 a5 a6 a7 t3 t4
+10,a5 a6 a7 t0 t1 t2 t3 t4 t5 t6,ok,14,36,0,129755,33548,True,t0 t1 a0 a1 a2 a3 a4 a5 a6 a7 t3 t4 t5 t6
+12,a5 a6 a7 t0 t1 t2 t3 t4 t5 t6 s0 s1,ok,14,36,0,129755,33548,True,t0 t1 a0 a1 a2 a3 a4 a5 a6 a7 t3 t4 t5 t6

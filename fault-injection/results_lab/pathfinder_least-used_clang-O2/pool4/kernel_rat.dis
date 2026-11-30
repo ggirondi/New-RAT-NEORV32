@@ -1,0 +1,119 @@
+
+bench/pathfinder/kernel_rat.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text.pathfinder_kernel:
+
+00000000 <pathfinder_kernel>:
+   0:	fc010113          	add	sp,sp,-64
+   4:	02112e23          	sw	ra,60(sp)
+   8:	03412c23          	sw	s4,56(sp)
+   c:	03512a23          	sw	s5,52(sp)
+  10:	03912823          	sw	s9,48(sp)
+  14:	03a12623          	sw	s10,44(sp)
+  18:	00200a13          	li	s4,2
+  1c:	02d12423          	sw	a3,40(sp)
+  20:	0145c063          	blt	a1,s4,20 <pathfinder_kernel+0x20>
+  24:	00000a13          	li	s4,0
+  28:	00c026b3          	sgtz	a3,a2
+  2c:	00d12c23          	sw	a3,24(sp)
+  30:	fff60c93          	add	s9,a2,-1
+  34:	fff58593          	add	a1,a1,-1
+  38:	00b12a23          	sw	a1,20(sp)
+  3c:	00100593          	li	a1,1
+  40:	00c5a5b3          	slt	a1,a1,a2
+  44:	00b12623          	sw	a1,12(sp)
+  48:	00261593          	sll	a1,a2,0x2
+  4c:	00a12423          	sw	a0,8(sp)
+  50:	00b12823          	sw	a1,16(sp)
+  54:	00a58533          	add	a0,a1,a0
+  58:	00450513          	add	a0,a0,4
+  5c:	00a12e23          	sw	a0,28(sp)
+  60:	0000006f          	j	60 <pathfinder_kernel+0x60>
+
+00000064 <.LBB0_2>:
+  64:	00271593          	sll	a1,a4,0x2
+  68:	00812703          	lw	a4,8(sp)
+  6c:	00b705b3          	add	a1,a4,a1
+  70:	0005a583          	lw	a1,0(a1)
+  74:	00a58533          	add	a0,a1,a0
+  78:	02812583          	lw	a1,40(sp)
+  7c:	00a5a023          	sw	a0,0(a1)
+
+00000080 <.LBB0_3>:
+  80:	01c12503          	lw	a0,28(sp)
+  84:	01012583          	lw	a1,16(sp)
+  88:	00b50533          	add	a0,a0,a1
+  8c:	00a12e23          	sw	a0,28(sp)
+  90:	02012703          	lw	a4,32(sp)
+  94:	02412a03          	lw	s4,36(sp)
+  98:	01412503          	lw	a0,20(sp)
+  9c:	00aa0063          	beq	s4,a0,9c <.LBB0_3+0x1c>
+
+000000a0 <.LBB0_4>:
+  a0:	02812503          	lw	a0,40(sp)
+  a4:	02a12023          	sw	a0,32(sp)
+  a8:	02e12423          	sw	a4,40(sp)
+  ac:	001a0a13          	add	s4,s4,1
+  b0:	03412223          	sw	s4,36(sp)
+  b4:	01812503          	lw	a0,24(sp)
+  b8:	00050063          	beqz	a0,b8 <.LBB0_4+0x18>
+  bc:	02012683          	lw	a3,32(sp)
+  c0:	0006a503          	lw	a0,0(a3)
+  c4:	02412583          	lw	a1,36(sp)
+  c8:	02c58733          	mul	a4,a1,a2
+  cc:	00c12583          	lw	a1,12(sp)
+  d0:	00058063          	beqz	a1,d0 <.LBB0_4+0x30>
+  d4:	0046aa83          	lw	s5,4(a3)
+  d8:	00aac063          	blt	s5,a0,d8 <.LBB0_4+0x38>
+  dc:	00050a93          	mv	s5,a0
+
+000000e0 <.LBB0_8>:
+  e0:	00271513          	sll	a0,a4,0x2
+  e4:	00812583          	lw	a1,8(sp)
+  e8:	00a58533          	add	a0,a1,a0
+  ec:	00052503          	lw	a0,0(a0)
+  f0:	01550533          	add	a0,a0,s5
+  f4:	02812583          	lw	a1,40(sp)
+  f8:	00a5a023          	sw	a0,0(a1)
+  fc:	00868713          	add	a4,a3,8
+ 100:	00458513          	add	a0,a1,4
+ 104:	00100093          	li	ra,1
+ 108:	01c12d03          	lw	s10,28(sp)
+ 10c:	0000006f          	j	10c <.LBB0_8+0x2c>
+
+00000110 <.LBB0_9>:
+ 110:	000a0a93          	mv	s5,s4
+
+00000114 <.LBB0_10>:
+ 114:	000d2583          	lw	a1,0(s10)
+ 118:	00108093          	add	ra,ra,1
+ 11c:	015585b3          	add	a1,a1,s5
+ 120:	00b52023          	sw	a1,0(a0)
+ 124:	004d0d13          	add	s10,s10,4
+ 128:	00470713          	add	a4,a4,4
+ 12c:	00450513          	add	a0,a0,4
+ 130:	00160063          	beq	a2,ra,130 <.LBB0_10+0x1c>
+
+00000134 <.LBB0_11>:
+ 134:	ffc72583          	lw	a1,-4(a4)
+ 138:	ff872a83          	lw	s5,-8(a4)
+ 13c:	00bac063          	blt	s5,a1,13c <.LBB0_11+0x8>
+ 140:	00058a93          	mv	s5,a1
+
+00000144 <.LBB0_13>:
+ 144:	0190d063          	bge	ra,s9,144 <.LBB0_13>
+ 148:	00072a03          	lw	s4,0(a4)
+ 14c:	015a4063          	blt	s4,s5,14c <.LBB0_13+0x8>
+ 150:	000a8a13          	mv	s4,s5
+ 154:	0000006f          	j	154 <.LBB0_13+0x10>
+
+00000158 <.LBB0_16>:
+ 158:	02812503          	lw	a0,40(sp)
+ 15c:	02c12d03          	lw	s10,44(sp)
+ 160:	03012c83          	lw	s9,48(sp)
+ 164:	03412a83          	lw	s5,52(sp)
+ 168:	03812a03          	lw	s4,56(sp)
+ 16c:	03c12083          	lw	ra,60(sp)
+ 170:	04010113          	add	sp,sp,64
+ 174:	00008067          	ret

@@ -1,0 +1,173 @@
+
+bench/pathfinder/kernel_rat.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text.pathfinder_kernel:
+
+00000000 <pathfinder_kernel>:
+   0:	f9010113          	add	sp,sp,-112
+   4:	07412623          	sw	s4,108(sp)
+   8:	07512423          	sw	s5,104(sp)
+   c:	07912223          	sw	s9,100(sp)
+  10:	07a12023          	sw	s10,96(sp)
+  14:	00200a93          	li	s5,2
+  18:	00070a13          	mv	s4,a4
+  1c:	05412623          	sw	s4,76(sp)
+  20:	00068a13          	mv	s4,a3
+  24:	05412823          	sw	s4,80(sp)
+  28:	00060a13          	mv	s4,a2
+  2c:	05412a23          	sw	s4,84(sp)
+  30:	00058a13          	mv	s4,a1
+  34:	05412c23          	sw	s4,88(sp)
+  38:	00050c93          	mv	s9,a0
+  3c:	05912e23          	sw	s9,92(sp)
+  40:	0155c063          	blt	a1,s5,40 <pathfinder_kernel+0x40>
+  44:	05c12a83          	lw	s5,92(sp)
+  48:	05412a03          	lw	s4,84(sp)
+  4c:	05812c83          	lw	s9,88(sp)
+  50:	00000d13          	li	s10,0
+  54:	03a12823          	sw	s10,48(sp)
+  58:	01402d33          	sgtz	s10,s4
+  5c:	03a12a23          	sw	s10,52(sp)
+  60:	fffa0d13          	add	s10,s4,-1
+  64:	03a12c23          	sw	s10,56(sp)
+  68:	fffc8c93          	add	s9,s9,-1
+  6c:	03912e23          	sw	s9,60(sp)
+  70:	00100c93          	li	s9,1
+  74:	014cacb3          	slt	s9,s9,s4
+  78:	05912023          	sw	s9,64(sp)
+  7c:	002a1a13          	sll	s4,s4,0x2
+  80:	05412223          	sw	s4,68(sp)
+  84:	015a0a33          	add	s4,s4,s5
+  88:	004a0a13          	add	s4,s4,4
+  8c:	05412423          	sw	s4,72(sp)
+  90:	0000006f          	j	90 <pathfinder_kernel+0x90>
+
+00000094 <.LBB0_2>:
+  94:	05012a83          	lw	s5,80(sp)
+  98:	02412c83          	lw	s9,36(sp)
+  9c:	05c12a03          	lw	s4,92(sp)
+  a0:	02812d03          	lw	s10,40(sp)
+  a4:	002d1d13          	sll	s10,s10,0x2
+  a8:	01aa0a33          	add	s4,s4,s10
+  ac:	000a2a03          	lw	s4,0(s4)
+  b0:	019a0a33          	add	s4,s4,s9
+  b4:	014aa023          	sw	s4,0(s5)
+
+000000b8 <.LBB0_3>:
+  b8:	03c12a83          	lw	s5,60(sp)
+  bc:	02c12c83          	lw	s9,44(sp)
+  c0:	04812d03          	lw	s10,72(sp)
+  c4:	04412a03          	lw	s4,68(sp)
+  c8:	014d0d33          	add	s10,s10,s4
+  cc:	03012a03          	lw	s4,48(sp)
+  d0:	05a12423          	sw	s10,72(sp)
+  d4:	05912623          	sw	s9,76(sp)
+  d8:	015a0063          	beq	s4,s5,d8 <.LBB0_3+0x20>
+
+000000dc <.LBB0_4>:
+  dc:	03412a03          	lw	s4,52(sp)
+  e0:	03012a83          	lw	s5,48(sp)
+  e4:	05012d03          	lw	s10,80(sp)
+  e8:	04c12c83          	lw	s9,76(sp)
+  ec:	03a12623          	sw	s10,44(sp)
+  f0:	05912823          	sw	s9,80(sp)
+  f4:	001a8a93          	add	s5,s5,1
+  f8:	03512823          	sw	s5,48(sp)
+  fc:	000a0063          	beqz	s4,fc <.LBB0_4+0x20>
+ 100:	04012a03          	lw	s4,64(sp)
+ 104:	03012a83          	lw	s5,48(sp)
+ 108:	05412c83          	lw	s9,84(sp)
+ 10c:	02c12d03          	lw	s10,44(sp)
+ 110:	000d2d03          	lw	s10,0(s10)
+ 114:	03a12223          	sw	s10,36(sp)
+ 118:	039a8ab3          	mul	s5,s5,s9
+ 11c:	03512423          	sw	s5,40(sp)
+ 120:	000a0063          	beqz	s4,120 <.LBB0_4+0x44>
+ 124:	02412a83          	lw	s5,36(sp)
+ 128:	02c12a03          	lw	s4,44(sp)
+ 12c:	004a2a03          	lw	s4,4(s4)
+ 130:	03412023          	sw	s4,32(sp)
+ 134:	015a4063          	blt	s4,s5,134 <.LBB0_4+0x58>
+ 138:	02412a03          	lw	s4,36(sp)
+ 13c:	03412023          	sw	s4,32(sp)
+
+00000140 <.LBB0_8>:
+ 140:	05012a83          	lw	s5,80(sp)
+ 144:	02c12c83          	lw	s9,44(sp)
+ 148:	05c12d03          	lw	s10,92(sp)
+ 14c:	02812a03          	lw	s4,40(sp)
+ 150:	002a1a13          	sll	s4,s4,0x2
+ 154:	014d0d33          	add	s10,s10,s4
+ 158:	02012a03          	lw	s4,32(sp)
+ 15c:	000d2d03          	lw	s10,0(s10)
+ 160:	014d0d33          	add	s10,s10,s4
+ 164:	04812a03          	lw	s4,72(sp)
+ 168:	01aaa023          	sw	s10,0(s5)
+ 16c:	008c8c93          	add	s9,s9,8
+ 170:	01912823          	sw	s9,16(sp)
+ 174:	004a8a93          	add	s5,s5,4
+ 178:	01512a23          	sw	s5,20(sp)
+ 17c:	00100a93          	li	s5,1
+ 180:	01512c23          	sw	s5,24(sp)
+ 184:	01412e23          	sw	s4,28(sp)
+ 188:	0000006f          	j	188 <.LBB0_8+0x48>
+
+0000018c <.LBB0_9>:
+ 18c:	00412a03          	lw	s4,4(sp)
+ 190:	01412623          	sw	s4,12(sp)
+
+00000194 <.LBB0_10>:
+ 194:	01812a83          	lw	s5,24(sp)
+ 198:	01412c83          	lw	s9,20(sp)
+ 19c:	01012d03          	lw	s10,16(sp)
+ 1a0:	01c12a03          	lw	s4,28(sp)
+ 1a4:	000a2a03          	lw	s4,0(s4)
+ 1a8:	001a8a93          	add	s5,s5,1
+ 1ac:	01512c23          	sw	s5,24(sp)
+ 1b0:	00c12a83          	lw	s5,12(sp)
+ 1b4:	015a0a33          	add	s4,s4,s5
+ 1b8:	01812a83          	lw	s5,24(sp)
+ 1bc:	014ca023          	sw	s4,0(s9)
+ 1c0:	01c12a03          	lw	s4,28(sp)
+ 1c4:	004a0a13          	add	s4,s4,4
+ 1c8:	01412e23          	sw	s4,28(sp)
+ 1cc:	05412a03          	lw	s4,84(sp)
+ 1d0:	004d0d13          	add	s10,s10,4
+ 1d4:	01a12823          	sw	s10,16(sp)
+ 1d8:	004c8c93          	add	s9,s9,4
+ 1dc:	01912a23          	sw	s9,20(sp)
+ 1e0:	015a0063          	beq	s4,s5,1e0 <.LBB0_10+0x4c>
+
+000001e4 <.LBB0_11>:
+ 1e4:	01012a03          	lw	s4,16(sp)
+ 1e8:	ffca2a83          	lw	s5,-4(s4)
+ 1ec:	01512423          	sw	s5,8(sp)
+ 1f0:	ff8a2a03          	lw	s4,-8(s4)
+ 1f4:	01412623          	sw	s4,12(sp)
+ 1f8:	015a4063          	blt	s4,s5,1f8 <.LBB0_11+0x14>
+ 1fc:	00812a03          	lw	s4,8(sp)
+ 200:	01412623          	sw	s4,12(sp)
+
+00000204 <.LBB0_13>:
+ 204:	01812a03          	lw	s4,24(sp)
+ 208:	03812a83          	lw	s5,56(sp)
+ 20c:	015a5063          	bge	s4,s5,20c <.LBB0_13+0x8>
+ 210:	00c12a83          	lw	s5,12(sp)
+ 214:	01012a03          	lw	s4,16(sp)
+ 218:	000a2a03          	lw	s4,0(s4)
+ 21c:	01412223          	sw	s4,4(sp)
+ 220:	015a4063          	blt	s4,s5,220 <.LBB0_13+0x1c>
+ 224:	00c12a03          	lw	s4,12(sp)
+ 228:	01412223          	sw	s4,4(sp)
+ 22c:	0000006f          	j	22c <.LBB0_13+0x28>
+
+00000230 <.LBB0_16>:
+ 230:	05012a03          	lw	s4,80(sp)
+ 234:	000a0513          	mv	a0,s4
+ 238:	06012d03          	lw	s10,96(sp)
+ 23c:	06412c83          	lw	s9,100(sp)
+ 240:	06812a83          	lw	s5,104(sp)
+ 244:	06c12a03          	lw	s4,108(sp)
+ 248:	07010113          	add	sp,sp,112
+ 24c:	00008067          	ret

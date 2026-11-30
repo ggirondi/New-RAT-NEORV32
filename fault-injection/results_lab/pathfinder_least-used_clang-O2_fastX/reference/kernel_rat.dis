@@ -1,0 +1,92 @@
+
+bench/pathfinder/kernel_rat.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text.pathfinder_kernel:
+
+00000000 <pathfinder_kernel>:
+   0:	ff010113          	add	sp,sp,-16
+   4:	00812623          	sw	s0,12(sp)
+   8:	00912423          	sw	s1,8(sp)
+   c:	00200793          	li	a5,2
+  10:	00068893          	mv	a7,a3
+  14:	00f5c063          	blt	a1,a5,14 <pathfinder_kernel+0x14>
+  18:	00000e93          	li	t4,0
+  1c:	00c02833          	sgtz	a6,a2
+  20:	fff60f93          	add	t6,a2,-1
+  24:	fff58313          	add	t1,a1,-1
+  28:	00100593          	li	a1,1
+  2c:	00c5a2b3          	slt	t0,a1,a2
+  30:	00261393          	sll	t2,a2,0x2
+  34:	00a385b3          	add	a1,t2,a0
+  38:	00458f13          	add	t5,a1,4
+  3c:	0000006f          	j	3c <pathfinder_kernel+0x3c>
+
+00000040 <.LBB0_2>:
+  40:	00269693          	sll	a3,a3,0x2
+  44:	00d506b3          	add	a3,a0,a3
+  48:	0006a683          	lw	a3,0(a3)
+  4c:	00b685b3          	add	a1,a3,a1
+  50:	00b8a023          	sw	a1,0(a7)
+
+00000054 <.LBB0_3>:
+  54:	007f0f33          	add	t5,t5,t2
+  58:	000e0713          	mv	a4,t3
+  5c:	006e8063          	beq	t4,t1,5c <.LBB0_3+0x8>
+
+00000060 <.LBB0_4>:
+  60:	00088e13          	mv	t3,a7
+  64:	00070893          	mv	a7,a4
+  68:	001e8e93          	add	t4,t4,1
+  6c:	00080063          	beqz	a6,6c <.LBB0_4+0xc>
+  70:	000e2583          	lw	a1,0(t3)
+  74:	02ce86b3          	mul	a3,t4,a2
+  78:	00028063          	beqz	t0,78 <.LBB0_4+0x18>
+  7c:	004e2703          	lw	a4,4(t3)
+  80:	00b74063          	blt	a4,a1,80 <.LBB0_4+0x20>
+  84:	00058713          	mv	a4,a1
+
+00000088 <.LBB0_8>:
+  88:	00269593          	sll	a1,a3,0x2
+  8c:	00b505b3          	add	a1,a0,a1
+  90:	0005a583          	lw	a1,0(a1)
+  94:	00e585b3          	add	a1,a1,a4
+  98:	00b8a023          	sw	a1,0(a7)
+  9c:	008e0713          	add	a4,t3,8
+  a0:	00488793          	add	a5,a7,4
+  a4:	00100593          	li	a1,1
+  a8:	000f0693          	mv	a3,t5
+  ac:	0000006f          	j	ac <.LBB0_8+0x24>
+
+000000b0 <.LBB0_9>:
+  b0:	00048413          	mv	s0,s1
+
+000000b4 <.LBB0_10>:
+  b4:	0006a483          	lw	s1,0(a3)
+  b8:	00158593          	add	a1,a1,1
+  bc:	00848433          	add	s0,s1,s0
+  c0:	0087a023          	sw	s0,0(a5)
+  c4:	00468693          	add	a3,a3,4
+  c8:	00470713          	add	a4,a4,4
+  cc:	00478793          	add	a5,a5,4
+  d0:	00b60063          	beq	a2,a1,d0 <.LBB0_10+0x1c>
+
+000000d4 <.LBB0_11>:
+  d4:	ffc72483          	lw	s1,-4(a4)
+  d8:	ff872403          	lw	s0,-8(a4)
+  dc:	00944063          	blt	s0,s1,dc <.LBB0_11+0x8>
+  e0:	00048413          	mv	s0,s1
+
+000000e4 <.LBB0_13>:
+  e4:	01f5d063          	bge	a1,t6,e4 <.LBB0_13>
+  e8:	00072483          	lw	s1,0(a4)
+  ec:	0084c063          	blt	s1,s0,ec <.LBB0_13+0x8>
+  f0:	00040493          	mv	s1,s0
+  f4:	0000006f          	j	f4 <.LBB0_13+0x10>
+
+000000f8 <.LBB0_16>:
+  f8:	00088513          	mv	a0,a7
+  fc:	00812483          	lw	s1,8(sp)
+ 100:	00c12403          	lw	s0,12(sp)
+ 104:	01010113          	add	sp,sp,16
+ 108:	00008067          	ret

@@ -1,0 +1,167 @@
+
+bench/mlp/kernel_rat.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text.mlp_pool_28_to_14:
+
+00000000 <mlp_pool_28_to_14>:
+   0:	fe010113          	add	sp,sp,-32
+   4:	01412e23          	sw	s4,28(sp)
+   8:	01512c23          	sw	s5,24(sp)
+   c:	01912a23          	sw	s9,20(sp)
+  10:	01a12823          	sw	s10,16(sp)
+  14:	00a12223          	sw	a0,4(sp)
+  18:	00b12423          	sw	a1,8(sp)
+  1c:	00000a13          	li	s4,0
+
+00000020 <.L2>:
+  20:	00412583          	lw	a1,4(sp)
+  24:	002a1513          	sll	a0,s4,0x2
+  28:	00000a93          	li	s5,0
+  2c:	00a58533          	add	a0,a1,a0
+  30:	00812583          	lw	a1,8(sp)
+  34:	014585b3          	add	a1,a1,s4
+  38:	00b12623          	sw	a1,12(sp)
+
+0000003c <.L3>:
+  3c:	00c12583          	lw	a1,12(sp)
+  40:	00154d03          	lbu	s10,1(a0)
+  44:	00250513          	add	a0,a0,2
+  48:	01558cb3          	add	s9,a1,s5
+  4c:	ffe54583          	lbu	a1,-2(a0)
+  50:	001a8a93          	add	s5,s5,1
+  54:	01a58d33          	add	s10,a1,s10
+  58:	01a54583          	lbu	a1,26(a0)
+  5c:	00bd05b3          	add	a1,s10,a1
+  60:	01b54d03          	lbu	s10,27(a0)
+  64:	01a585b3          	add	a1,a1,s10
+  68:	00258593          	add	a1,a1,2
+  6c:	4025d593          	sra	a1,a1,0x2
+  70:	00bc8023          	sb	a1,0(s9)
+  74:	00e00593          	li	a1,14
+  78:	fcba92e3          	bne	s5,a1,3c <.L3>
+  7c:	00ea0a13          	add	s4,s4,14
+  80:	0c400593          	li	a1,196
+  84:	f8ba1ee3          	bne	s4,a1,20 <.L2>
+  88:	01c12a03          	lw	s4,28(sp)
+  8c:	01812a83          	lw	s5,24(sp)
+  90:	01412c83          	lw	s9,20(sp)
+  94:	01012d03          	lw	s10,16(sp)
+  98:	02010113          	add	sp,sp,32
+  9c:	00008067          	ret
+
+Disassembly of section .text.mlp_forward:
+
+00000000 <mlp_forward>:
+   0:	fb010113          	add	sp,sp,-80
+   4:	00b12823          	sw	a1,16(sp)
+   8:	000005b7          	lui	a1,0x0
+   c:	00058593          	mv	a1,a1
+  10:	00b12623          	sw	a1,12(sp)
+  14:	000005b7          	lui	a1,0x0
+  18:	00058593          	mv	a1,a1
+  1c:	00a12a23          	sw	a0,20(sp)
+  20:	05412623          	sw	s4,76(sp)
+  24:	05512423          	sw	s5,72(sp)
+  28:	05912223          	sw	s9,68(sp)
+  2c:	05a12023          	sw	s10,64(sp)
+  30:	00000513          	li	a0,0
+  34:	00b12c23          	sw	a1,24(sp)
+
+00000038 <.L11>:
+  38:	0c400a13          	li	s4,196
+  3c:	03450cb3          	mul	s9,a0,s4
+  40:	00c12583          	lw	a1,12(sp)
+  44:	01812a03          	lw	s4,24(sp)
+  48:	0005a583          	lw	a1,0(a1) # 0 <mlp_forward>
+  4c:	014c8cb3          	add	s9,s9,s4
+  50:	00000a13          	li	s4,0
+
+00000054 <.L8>:
+  54:	01412d03          	lw	s10,20(sp)
+  58:	014c8ab3          	add	s5,s9,s4
+  5c:	000a8a83          	lb	s5,0(s5)
+  60:	014d0d33          	add	s10,s10,s4
+  64:	000d4d03          	lbu	s10,0(s10)
+  68:	001a0a13          	add	s4,s4,1
+  6c:	03aa8ab3          	mul	s5,s5,s10
+  70:	015585b3          	add	a1,a1,s5
+  74:	0c400a93          	li	s5,196
+  78:	fd5a1ee3          	bne	s4,s5,54 <.L8>
+  7c:	0e05ce63          	bltz	a1,178 <.L15>
+  80:	4095d593          	sra	a1,a1,0x9
+  84:	0ff00a13          	li	s4,255
+  88:	00ba4463          	blt	s4,a1,90 <.L10>
+
+0000008c <.L9>:
+  8c:	0ff5fa13          	zext.b	s4,a1
+
+00000090 <.L10>:
+  90:	02050593          	add	a1,a0,32
+  94:	02010a93          	add	s5,sp,32
+  98:	015585b3          	add	a1,a1,s5
+  9c:	ff458023          	sb	s4,-32(a1)
+  a0:	00c12583          	lw	a1,12(sp)
+  a4:	00150513          	add	a0,a0,1
+  a8:	00458593          	add	a1,a1,4
+  ac:	00b12623          	sw	a1,12(sp)
+  b0:	02000593          	li	a1,32
+  b4:	f8b512e3          	bne	a0,a1,38 <.L11>
+  b8:	00000a37          	lui	s4,0x0
+  bc:	000a0a13          	mv	s4,s4
+  c0:	01412c23          	sw	s4,24(sp)
+  c4:	00000a37          	lui	s4,0x0
+  c8:	000a0a13          	mv	s4,s4
+  cc:	00000593          	li	a1,0
+  d0:	00000513          	li	a0,0
+  d4:	01412e23          	sw	s4,28(sp)
+
+000000d8 <.L14>:
+  d8:	01812a83          	lw	s5,24(sp)
+  dc:	00259a13          	sll	s4,a1,0x2
+  e0:	01c12c83          	lw	s9,28(sp)
+  e4:	01412623          	sw	s4,12(sp)
+  e8:	015a0a33          	add	s4,s4,s5
+  ec:	000a2a83          	lw	s5,0(s4) # 0 <mlp_forward>
+  f0:	00559a13          	sll	s4,a1,0x5
+  f4:	019a0a33          	add	s4,s4,s9
+  f8:	01412a23          	sw	s4,20(sp)
+  fc:	00000a13          	li	s4,0
+
+00000100 <.L12>:
+ 100:	01412c83          	lw	s9,20(sp)
+ 104:	020a0d13          	add	s10,s4,32
+ 108:	002d0d33          	add	s10,s10,sp
+ 10c:	014c8cb3          	add	s9,s9,s4
+ 110:	000c8c83          	lb	s9,0(s9)
+ 114:	000d4d03          	lbu	s10,0(s10)
+ 118:	001a0a13          	add	s4,s4,1
+ 11c:	03ac8cb3          	mul	s9,s9,s10
+ 120:	019a8ab3          	add	s5,s5,s9
+ 124:	02000c93          	li	s9,32
+ 128:	fd9a1ce3          	bne	s4,s9,100 <.L12>
+ 12c:	00c12c83          	lw	s9,12(sp)
+ 130:	01012a03          	lw	s4,16(sp)
+ 134:	019a0a33          	add	s4,s4,s9
+ 138:	01012c83          	lw	s9,16(sp)
+ 13c:	015a2023          	sw	s5,0(s4)
+ 140:	00251a13          	sll	s4,a0,0x2
+ 144:	014c8a33          	add	s4,s9,s4
+ 148:	000a2a03          	lw	s4,0(s4)
+ 14c:	015a5463          	bge	s4,s5,154 <.L13>
+ 150:	00058513          	mv	a0,a1
+
+00000154 <.L13>:
+ 154:	00158593          	add	a1,a1,1
+ 158:	00a00a13          	li	s4,10
+ 15c:	f7459ee3          	bne	a1,s4,d8 <.L14>
+ 160:	04c12a03          	lw	s4,76(sp)
+ 164:	04812a83          	lw	s5,72(sp)
+ 168:	04412c83          	lw	s9,68(sp)
+ 16c:	04012d03          	lw	s10,64(sp)
+ 170:	05010113          	add	sp,sp,80
+ 174:	00008067          	ret
+
+00000178 <.L15>:
+ 178:	00000593          	li	a1,0
+ 17c:	f11ff06f          	j	8c <.L9>

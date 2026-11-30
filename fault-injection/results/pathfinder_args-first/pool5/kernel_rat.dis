@@ -1,0 +1,65 @@
+
+bench/pathfinder/kernel_rat.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text.pathfinder_kernel:
+
+00000000 <pathfinder_kernel>:
+   0:	ff010113          	addi	sp,sp,-16
+   4:	fff58793          	addi	a5,a1,-1
+   8:	00f12423          	sw	a5,8(sp)
+   c:	fff60793          	addi	a5,a2,-1
+  10:	00a12023          	sw	a0,0(sp)
+  14:	00060293          	mv	t0,a2
+  18:	00068513          	mv	a0,a3
+  1c:	00000893          	li	a7,0
+  20:	00f12623          	sw	a5,12(sp)
+
+00000024 <.L2>:
+  24:	00812783          	lw	a5,8(sp)
+  28:	08f8d463          	bge	a7,a5,b0 <.L1>
+  2c:	00012783          	lw	a5,0(sp)
+  30:	00229593          	slli	a1,t0,0x2
+  34:	00050693          	mv	a3,a0
+  38:	00b785b3          	add	a1,a5,a1
+  3c:	00000793          	li	a5,0
+  40:	0540006f          	j	94 <.L9>
+
+00000044 <.L7>:
+  44:	0006a803          	lw	a6,0(a3)
+  48:	00078863          	beqz	a5,58 <.L3>
+  4c:	ffc6a303          	lw	t1,-4(a3)
+  50:	01035463          	bge	t1,a6,58 <.L3>
+  54:	00030813          	mv	a6,t1
+
+00000058 <.L3>:
+  58:	00c12303          	lw	t1,12(sp)
+  5c:	0067d863          	bge	a5,t1,6c <.L5>
+  60:	0046a303          	lw	t1,4(a3)
+  64:	01035463          	bge	t1,a6,6c <.L5>
+  68:	00030813          	mv	a6,t1
+
+0000006c <.L5>:
+  6c:	00279313          	slli	t1,a5,0x2
+  70:	00670333          	add	t1,a4,t1
+  74:	00612223          	sw	t1,4(sp)
+  78:	0005a303          	lw	t1,0(a1)
+  7c:	00178793          	addi	a5,a5,1
+  80:	00458593          	addi	a1,a1,4
+  84:	01030833          	add	a6,t1,a6
+  88:	00412303          	lw	t1,4(sp)
+  8c:	00468693          	addi	a3,a3,4
+  90:	01032023          	sw	a6,0(t1)
+
+00000094 <.L9>:
+  94:	fac7c8e3          	blt	a5,a2,44 <.L7>
+  98:	00070793          	mv	a5,a4
+  9c:	00188893          	addi	a7,a7,1
+  a0:	00050713          	mv	a4,a0
+  a4:	00c282b3          	add	t0,t0,a2
+  a8:	00078513          	mv	a0,a5
+  ac:	f79ff06f          	j	24 <.L2>
+
+000000b0 <.L1>:
+  b0:	01010113          	addi	sp,sp,16
+  b4:	00008067          	ret

@@ -1,0 +1,1 @@
+-mllvm -regalloc=fastX -mllvm -funcListf=pathfinder_kernel -mllvm -regPoolGPf=X21,X25,X26,X17,X28,X29,X30

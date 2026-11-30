@@ -1,0 +1,7 @@
+*.o
+*.elf
+make.log
+kernel_rat.err
+sim_work/
+build/
+__pycache__/

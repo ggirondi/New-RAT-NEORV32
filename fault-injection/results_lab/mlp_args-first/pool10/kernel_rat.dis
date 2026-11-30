@@ -1,0 +1,126 @@
+
+bench/mlp/kernel_rat.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text.mlp_pool_28_to_14:
+
+00000000 <mlp_pool_28_to_14>:
+   0:	00000693          	li	a3,0
+   4:	00e00893          	li	a7,14
+   8:	0c400313          	li	t1,196
+
+0000000c <.L2>:
+   c:	00269713          	sll	a4,a3,0x2
+  10:	00e50733          	add	a4,a0,a4
+  14:	00000613          	li	a2,0
+  18:	00d58833          	add	a6,a1,a3
+
+0000001c <.L3>:
+  1c:	00174283          	lbu	t0,1(a4)
+  20:	00074783          	lbu	a5,0(a4)
+  24:	00c80e33          	add	t3,a6,a2
+  28:	00160613          	add	a2,a2,1
+  2c:	005787b3          	add	a5,a5,t0
+  30:	01c74283          	lbu	t0,28(a4)
+  34:	00270713          	add	a4,a4,2
+  38:	005787b3          	add	a5,a5,t0
+  3c:	01b74283          	lbu	t0,27(a4)
+  40:	005787b3          	add	a5,a5,t0
+  44:	00278793          	add	a5,a5,2
+  48:	4027d793          	sra	a5,a5,0x2
+  4c:	00fe0023          	sb	a5,0(t3)
+  50:	fd1616e3          	bne	a2,a7,1c <.L3>
+  54:	00e68693          	add	a3,a3,14
+  58:	fa669ae3          	bne	a3,t1,c <.L2>
+  5c:	00008067          	ret
+
+Disassembly of section .text.mlp_forward:
+
+00000000 <mlp_forward>:
+   0:	000007b7          	lui	a5,0x0
+   4:	fd010113          	add	sp,sp,-48
+   8:	00000737          	lui	a4,0x0
+   c:	00078793          	mv	a5,a5
+  10:	00002837          	lui	a6,0x2
+  14:	00a12423          	sw	a0,8(sp)
+  18:	00070713          	mv	a4,a4
+  1c:	01010513          	add	a0,sp,16
+  20:	00000613          	li	a2,0
+  24:	00f12623          	sw	a5,12(sp)
+  28:	0c400313          	li	t1,196
+  2c:	0ff00e13          	li	t3,255
+  30:	88080813          	add	a6,a6,-1920 # 1880 <.L14+0x176c>
+
+00000034 <.L10>:
+  34:	00c12883          	lw	a7,12(sp)
+  38:	00072783          	lw	a5,0(a4) # 0 <mlp_forward>
+  3c:	00000693          	li	a3,0
+  40:	011603b3          	add	t2,a2,a7
+
+00000044 <.L7>:
+  44:	00812283          	lw	t0,8(sp)
+  48:	00d388b3          	add	a7,t2,a3
+  4c:	00088883          	lb	a7,0(a7)
+  50:	00d282b3          	add	t0,t0,a3
+  54:	0002c283          	lbu	t0,0(t0)
+  58:	00168693          	add	a3,a3,1
+  5c:	025888b3          	mul	a7,a7,t0
+  60:	011787b3          	add	a5,a5,a7
+  64:	fe6690e3          	bne	a3,t1,44 <.L7>
+  68:	0a07c663          	bltz	a5,114 <.L14>
+  6c:	4097d793          	sra	a5,a5,0x9
+  70:	0ff00693          	li	a3,255
+  74:	00fe4463          	blt	t3,a5,7c <.L9>
+
+00000078 <.L8>:
+  78:	0ff7f693          	zext.b	a3,a5
+
+0000007c <.L9>:
+  7c:	00d50023          	sb	a3,0(a0)
+  80:	0c460613          	add	a2,a2,196
+  84:	00470713          	add	a4,a4,4
+  88:	00150513          	add	a0,a0,1
+  8c:	fb0614e3          	bne	a2,a6,34 <.L10>
+  90:	000006b7          	lui	a3,0x0
+  94:	00000737          	lui	a4,0x0
+  98:	00068693          	mv	a3,a3
+  9c:	00070713          	mv	a4,a4
+  a0:	00000793          	li	a5,0
+  a4:	00000513          	li	a0,0
+  a8:	02000313          	li	t1,32
+  ac:	00a00893          	li	a7,10
+
+000000b0 <.L13>:
+  b0:	0006a803          	lw	a6,0(a3) # 0 <mlp_forward>
+  b4:	00000613          	li	a2,0
+
+000000b8 <.L11>:
+  b8:	01060293          	add	t0,a2,16
+  bc:	00c70e33          	add	t3,a4,a2
+  c0:	002282b3          	add	t0,t0,sp
+  c4:	000e0e03          	lb	t3,0(t3)
+  c8:	0002c283          	lbu	t0,0(t0)
+  cc:	00160613          	add	a2,a2,1
+  d0:	025e0e33          	mul	t3,t3,t0
+  d4:	01c80833          	add	a6,a6,t3
+  d8:	fe6610e3          	bne	a2,t1,b8 <.L11>
+  dc:	00279613          	sll	a2,a5,0x2
+  e0:	00c58633          	add	a2,a1,a2
+  e4:	01062023          	sw	a6,0(a2)
+  e8:	00251613          	sll	a2,a0,0x2
+  ec:	00c58633          	add	a2,a1,a2
+  f0:	00062603          	lw	a2,0(a2)
+  f4:	01065463          	bge	a2,a6,fc <.L12>
+  f8:	00078513          	mv	a0,a5
+
+000000fc <.L12>:
+  fc:	00178793          	add	a5,a5,1 # 1 <mlp_forward+0x1>
+ 100:	00468693          	add	a3,a3,4
+ 104:	02070713          	add	a4,a4,32 # 20 <mlp_forward+0x20>
+ 108:	fb1794e3          	bne	a5,a7,b0 <.L13>
+ 10c:	03010113          	add	sp,sp,48
+ 110:	00008067          	ret
+
+00000114 <.L14>:
+ 114:	00000793          	li	a5,0
+ 118:	f61ff06f          	j	78 <.L8>

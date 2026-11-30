@@ -1,0 +1,15 @@
+pool,pool_regs,status,regs_used,kernel_instr_static,stack_ops_static,cycles,instructions,pass,regs_list
+ref,all,ok,18,66,4,117251,33697,True,sp t0 t1 t2 s0 s1 a0 a1 a2 a3 a4 a5 a6 a7 t3 t4 t5 t6
+0,-,ok,7,90,33,140111,38013,True,ra sp a0 a1 a2 a3 a4
+1,s5,ok,8,90,33,130351,36061,True,ra sp a0 a1 a2 a3 a4 s5
+2,s5 s9,ok,9,91,35,130359,36062,True,ra sp a0 a1 a2 a3 a4 s5 s9
+3,s5 s9 s10,ok,10,91,35,119725,34110,True,ra sp a0 a1 a2 a3 a4 s5 s9 s10
+4,s5 s9 s10 s4,ok,11,93,37,119735,34112,True,ra sp a0 a1 a2 a3 a4 s4 s5 s9 s10
+5,s5 s9 s10 s4 s8,ok,12,89,32,118872,33958,True,ra sp a0 a1 a2 a3 a4 s4 s5 s8 s9 s10
+6,s5 s9 s10 s4 s8 t2,ok,13,87,29,118469,33896,True,ra sp t2 a0 a1 a2 a3 a4 s4 s5 s8 s9 s10
+7,s5 s9 s10 s4 s8 t2 s7,ok,14,87,25,118132,33867,True,ra sp t2 a0 a1 a2 a3 a4 s4 s5 s7 s8 s9 s10
+8,s5 s9 s10 s4 s8 t2 s7 s3,ok,15,85,23,117792,33805,True,ra sp t2 a0 a1 a2 a3 a4 s3 s4 s5 s7 s8 s9 s10
+9,s5 s9 s10 s4 s8 t2 s7 s3 t1,ok,16,83,21,117631,33773,True,ra sp t1 t2 a0 a1 a2 a3 a4 s3 s4 s5 s7 s8 s9 s10
+10,s5 s9 s10 s4 s8 t2 s7 s3 t1 t0,ok,17,83,21,117631,33773,True,ra sp t0 t1 t2 a0 a1 a2 a3 a4 s3 s4 s5 s7 s8 s9 s10
+11,s5 s9 s10 s4 s8 t2 s7 s3 t1 t0 s6,ok,18,80,18,117321,33711,True,ra sp t0 t1 t2 a0 a1 a2 a3 a4 s3 s4 s5 s6 s7 s8 s9 s10
+12,s5 s9 s10 s4 s8 t2 s7 s3 t1 t0 s6 t5,ok,18,78,16,117311,33709,True,sp t0 t1 t2 a0 a1 a2 a3 a4 s3 s4 s5 s6 s7 s8 s9 s10 t5

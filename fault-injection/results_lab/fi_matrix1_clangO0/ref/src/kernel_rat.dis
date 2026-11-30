@@ -1,0 +1,306 @@
+
+results_lab/fi_matrix1_clangO0/ref/src/kernel_rat.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text.matrix1_pin_down:
+
+00000000 <matrix1_pin_down>:
+   0:	fe010113          	add	sp,sp,-32
+   4:	00112e23          	sw	ra,28(sp)
+   8:	00812c23          	sw	s0,24(sp)
+   c:	02010413          	add	s0,sp,32
+  10:	fea42a23          	sw	a0,-12(s0)
+  14:	feb42823          	sw	a1,-16(s0)
+  18:	fec42623          	sw	a2,-20(s0)
+  1c:	00100513          	li	a0,1
+  20:	fea42223          	sw	a0,-28(s0)
+  24:	00000513          	li	a0,0
+  28:	fea42423          	sw	a0,-24(s0)
+  2c:	0000006f          	j	2c <matrix1_pin_down+0x2c>
+
+00000030 <.LBB0_1>:
+  30:	fe842583          	lw	a1,-24(s0)
+  34:	06300513          	li	a0,99
+  38:	00b54063          	blt	a0,a1,38 <.LBB0_1+0x8>
+  3c:	0000006f          	j	3c <.LBB0_1+0xc>
+
+00000040 <.LBB0_2>:
+  40:	fe442503          	lw	a0,-28(s0)
+  44:	ff442583          	lw	a1,-12(s0)
+  48:	fe842603          	lw	a2,-24(s0)
+  4c:	00261613          	sll	a2,a2,0x2
+  50:	00c585b3          	add	a1,a1,a2
+  54:	00a5a023          	sw	a0,0(a1)
+  58:	0000006f          	j	58 <.LBB0_2+0x18>
+
+0000005c <.LBB0_3>:
+  5c:	fe842503          	lw	a0,-24(s0)
+  60:	00150513          	add	a0,a0,1
+  64:	fea42423          	sw	a0,-24(s0)
+  68:	0000006f          	j	68 <.LBB0_3+0xc>
+
+0000006c <.LBB0_4>:
+  6c:	00000513          	li	a0,0
+  70:	fea42423          	sw	a0,-24(s0)
+  74:	0000006f          	j	74 <.LBB0_4+0x8>
+
+00000078 <.LBB0_5>:
+  78:	fe842583          	lw	a1,-24(s0)
+  7c:	06300513          	li	a0,99
+  80:	00b54063          	blt	a0,a1,80 <.LBB0_5+0x8>
+  84:	0000006f          	j	84 <.LBB0_5+0xc>
+
+00000088 <.LBB0_6>:
+  88:	fe442503          	lw	a0,-28(s0)
+  8c:	ff042583          	lw	a1,-16(s0)
+  90:	fe842603          	lw	a2,-24(s0)
+  94:	00261613          	sll	a2,a2,0x2
+  98:	00c585b3          	add	a1,a1,a2
+  9c:	00a5a023          	sw	a0,0(a1)
+  a0:	0000006f          	j	a0 <.LBB0_6+0x18>
+
+000000a4 <.LBB0_7>:
+  a4:	fe842503          	lw	a0,-24(s0)
+  a8:	00150513          	add	a0,a0,1
+  ac:	fea42423          	sw	a0,-24(s0)
+  b0:	0000006f          	j	b0 <.LBB0_7+0xc>
+
+000000b4 <.LBB0_8>:
+  b4:	00000513          	li	a0,0
+  b8:	fea42423          	sw	a0,-24(s0)
+  bc:	0000006f          	j	bc <.LBB0_8+0x8>
+
+000000c0 <.LBB0_9>:
+  c0:	fe842583          	lw	a1,-24(s0)
+  c4:	06300513          	li	a0,99
+  c8:	00b54063          	blt	a0,a1,c8 <.LBB0_9+0x8>
+  cc:	0000006f          	j	cc <.LBB0_9+0xc>
+
+000000d0 <.LBB0_10>:
+  d0:	fec42503          	lw	a0,-20(s0)
+  d4:	fe842583          	lw	a1,-24(s0)
+  d8:	00259593          	sll	a1,a1,0x2
+  dc:	00b505b3          	add	a1,a0,a1
+  e0:	00000513          	li	a0,0
+  e4:	00a5a023          	sw	a0,0(a1)
+  e8:	0000006f          	j	e8 <.LBB0_10+0x18>
+
+000000ec <.LBB0_11>:
+  ec:	fe842503          	lw	a0,-24(s0)
+  f0:	00150513          	add	a0,a0,1
+  f4:	fea42423          	sw	a0,-24(s0)
+  f8:	0000006f          	j	f8 <.LBB0_11+0xc>
+
+000000fc <.LBB0_12>:
+  fc:	01812403          	lw	s0,24(sp)
+ 100:	01c12083          	lw	ra,28(sp)
+ 104:	02010113          	add	sp,sp,32
+ 108:	00008067          	ret
+
+Disassembly of section .text.matrix1_init:
+
+00000000 <matrix1_init>:
+   0:	ff010113          	add	sp,sp,-16
+   4:	00112623          	sw	ra,12(sp)
+   8:	00812423          	sw	s0,8(sp)
+   c:	01010413          	add	s0,sp,16
+  10:	00000537          	lui	a0,0x0
+  14:	00050513          	mv	a0,a0
+  18:	000005b7          	lui	a1,0x0
+  1c:	00058593          	mv	a1,a1
+  20:	00000637          	lui	a2,0x0
+  24:	00060613          	mv	a2,a2
+  28:	00000097          	auipc	ra,0x0
+  2c:	000080e7          	jalr	ra # 28 <matrix1_init+0x28>
+  30:	00812403          	lw	s0,8(sp)
+  34:	00c12083          	lw	ra,12(sp)
+  38:	01010113          	add	sp,sp,16
+  3c:	00008067          	ret
+
+Disassembly of section .text.matrix1_return:
+
+00000000 <matrix1_return>:
+   0:	ff010113          	add	sp,sp,-16
+   4:	00112623          	sw	ra,12(sp)
+   8:	00812423          	sw	s0,8(sp)
+   c:	01010413          	add	s0,sp,16
+  10:	00000513          	li	a0,0
+  14:	fea42823          	sw	a0,-16(s0)
+  18:	fea42a23          	sw	a0,-12(s0)
+  1c:	0000006f          	j	1c <matrix1_return+0x1c>
+
+00000020 <.LBB2_1>:
+  20:	ff442583          	lw	a1,-12(s0)
+  24:	06300513          	li	a0,99
+  28:	00b54063          	blt	a0,a1,28 <.LBB2_1+0x8>
+  2c:	0000006f          	j	2c <.LBB2_1+0xc>
+
+00000030 <.LBB2_2>:
+  30:	ff442503          	lw	a0,-12(s0)
+  34:	000005b7          	lui	a1,0x0
+  38:	00058593          	mv	a1,a1
+  3c:	00251513          	sll	a0,a0,0x2
+  40:	00b50533          	add	a0,a0,a1
+  44:	00052583          	lw	a1,0(a0) # 0 <matrix1_return>
+  48:	ff042503          	lw	a0,-16(s0)
+  4c:	00b50533          	add	a0,a0,a1
+  50:	fea42823          	sw	a0,-16(s0)
+  54:	0000006f          	j	54 <.LBB2_2+0x24>
+
+00000058 <.LBB2_3>:
+  58:	ff442503          	lw	a0,-12(s0)
+  5c:	00150513          	add	a0,a0,1
+  60:	fea42a23          	sw	a0,-12(s0)
+  64:	0000006f          	j	64 <.LBB2_3+0xc>
+
+00000068 <.LBB2_4>:
+  68:	ff042503          	lw	a0,-16(s0)
+  6c:	c1850513          	add	a0,a0,-1000
+  70:	00a035b3          	snez	a1,a0
+  74:	00000513          	li	a0,0
+  78:	40b50533          	sub	a0,a0,a1
+  7c:	00812403          	lw	s0,8(sp)
+  80:	00c12083          	lw	ra,12(sp)
+  84:	01010113          	add	sp,sp,16
+  88:	00008067          	ret
+
+Disassembly of section .text.matrix1_main:
+
+00000000 <matrix1_main>:
+   0:	fe010113          	add	sp,sp,-32
+   4:	00112e23          	sw	ra,28(sp)
+   8:	00812c23          	sw	s0,24(sp)
+   c:	02010413          	add	s0,sp,32
+  10:	00000537          	lui	a0,0x0
+  14:	00050513          	mv	a0,a0
+  18:	fea42a23          	sw	a0,-12(s0)
+  1c:	00000537          	lui	a0,0x0
+  20:	00050513          	mv	a0,a0
+  24:	fea42823          	sw	a0,-16(s0)
+  28:	00000537          	lui	a0,0x0
+  2c:	00050513          	mv	a0,a0
+  30:	fea42623          	sw	a0,-20(s0)
+  34:	00000513          	li	a0,0
+  38:	fea42023          	sw	a0,-32(s0)
+  3c:	0000006f          	j	3c <matrix1_main+0x3c>
+
+00000040 <.LBB3_1>:
+  40:	fe042583          	lw	a1,-32(s0)
+  44:	00900513          	li	a0,9
+  48:	00b54063          	blt	a0,a1,48 <.LBB3_1+0x8>
+  4c:	0000006f          	j	4c <.LBB3_1+0xc>
+
+00000050 <.LBB3_2>:
+  50:	00000537          	lui	a0,0x0
+  54:	00050513          	mv	a0,a0
+  58:	fea42a23          	sw	a0,-12(s0)
+  5c:	00000513          	li	a0,0
+  60:	fea42223          	sw	a0,-28(s0)
+  64:	0000006f          	j	64 <.LBB3_2+0x14>
+
+00000068 <.LBB3_3>:
+  68:	fe442583          	lw	a1,-28(s0)
+  6c:	00900513          	li	a0,9
+  70:	00b54063          	blt	a0,a1,70 <.LBB3_3+0x8>
+  74:	0000006f          	j	74 <.LBB3_3+0xc>
+
+00000078 <.LBB3_4>:
+  78:	fe042503          	lw	a0,-32(s0)
+  7c:	02800593          	li	a1,40
+  80:	02b50533          	mul	a0,a0,a1
+  84:	000005b7          	lui	a1,0x0
+  88:	00058593          	mv	a1,a1
+  8c:	00b50533          	add	a0,a0,a1
+  90:	fea42823          	sw	a0,-16(s0)
+  94:	fec42583          	lw	a1,-20(s0)
+  98:	00000513          	li	a0,0
+  9c:	00a5a023          	sw	a0,0(a1) # 0 <matrix1_main>
+  a0:	fea42423          	sw	a0,-24(s0)
+  a4:	0000006f          	j	a4 <.LBB3_4+0x2c>
+
+000000a8 <.LBB3_5>:
+  a8:	fe842583          	lw	a1,-24(s0)
+  ac:	00900513          	li	a0,9
+  b0:	00b54063          	blt	a0,a1,b0 <.LBB3_5+0x8>
+  b4:	0000006f          	j	b4 <.LBB3_5+0xc>
+
+000000b8 <.LBB3_6>:
+  b8:	ff442503          	lw	a0,-12(s0)
+  bc:	00450593          	add	a1,a0,4 # 4 <matrix1_main+0x4>
+  c0:	feb42a23          	sw	a1,-12(s0)
+  c4:	00052503          	lw	a0,0(a0)
+  c8:	ff042583          	lw	a1,-16(s0)
+  cc:	00458613          	add	a2,a1,4
+  d0:	fec42823          	sw	a2,-16(s0)
+  d4:	0005a583          	lw	a1,0(a1)
+  d8:	02b50633          	mul	a2,a0,a1
+  dc:	fec42583          	lw	a1,-20(s0)
+  e0:	0005a503          	lw	a0,0(a1)
+  e4:	00c50533          	add	a0,a0,a2
+  e8:	00a5a023          	sw	a0,0(a1)
+  ec:	0000006f          	j	ec <.LBB3_6+0x34>
+
+000000f0 <.LBB3_7>:
+  f0:	fe842503          	lw	a0,-24(s0)
+  f4:	00150513          	add	a0,a0,1
+  f8:	fea42423          	sw	a0,-24(s0)
+  fc:	0000006f          	j	fc <.LBB3_7+0xc>
+
+00000100 <.LBB3_8>:
+ 100:	fec42503          	lw	a0,-20(s0)
+ 104:	00450513          	add	a0,a0,4
+ 108:	fea42623          	sw	a0,-20(s0)
+ 10c:	0000006f          	j	10c <.LBB3_8+0xc>
+
+00000110 <.LBB3_9>:
+ 110:	fe442503          	lw	a0,-28(s0)
+ 114:	00150513          	add	a0,a0,1
+ 118:	fea42223          	sw	a0,-28(s0)
+ 11c:	0000006f          	j	11c <.LBB3_9+0xc>
+
+00000120 <.LBB3_10>:
+ 120:	0000006f          	j	120 <.LBB3_10>
+
+00000124 <.LBB3_11>:
+ 124:	fe042503          	lw	a0,-32(s0)
+ 128:	00150513          	add	a0,a0,1
+ 12c:	fea42023          	sw	a0,-32(s0)
+ 130:	0000006f          	j	130 <.LBB3_11+0xc>
+
+00000134 <.LBB3_12>:
+ 134:	01812403          	lw	s0,24(sp)
+ 138:	01c12083          	lw	ra,28(sp)
+ 13c:	02010113          	add	sp,sp,32
+ 140:	00008067          	ret
+
+Disassembly of section .text.tacle_matrix1_original_main:
+
+00000000 <tacle_matrix1_original_main>:
+   0:	ff010113          	add	sp,sp,-16
+   4:	00112623          	sw	ra,12(sp)
+   8:	00812423          	sw	s0,8(sp)
+   c:	01010413          	add	s0,sp,16
+  10:	00000097          	auipc	ra,0x0
+  14:	000080e7          	jalr	ra # 10 <tacle_matrix1_original_main+0x10>
+  18:	00000097          	auipc	ra,0x0
+  1c:	000080e7          	jalr	ra # 18 <tacle_matrix1_original_main+0x18>
+  20:	00000097          	auipc	ra,0x0
+  24:	000080e7          	jalr	ra # 20 <tacle_matrix1_original_main+0x20>
+  28:	00812403          	lw	s0,8(sp)
+  2c:	00c12083          	lw	ra,12(sp)
+  30:	01010113          	add	sp,sp,16
+  34:	00008067          	ret
+
+Disassembly of section .text.tacle_output:
+
+00000000 <tacle_output>:
+   0:	ff010113          	add	sp,sp,-16
+   4:	00112623          	sw	ra,12(sp)
+   8:	00812423          	sw	s0,8(sp)
+   c:	01010413          	add	s0,sp,16
+  10:	00000537          	lui	a0,0x0
+  14:	00050513          	mv	a0,a0
+  18:	00812403          	lw	s0,8(sp)
+  1c:	00c12083          	lw	ra,12(sp)
+  20:	01010113          	add	sp,sp,16
+  24:	00008067          	ret

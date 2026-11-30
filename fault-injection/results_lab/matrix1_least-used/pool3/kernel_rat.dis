@@ -1,0 +1,144 @@
+
+bench/matrix1/kernel_rat.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text.matrix1_pin_down:
+
+00000000 <matrix1_pin_down>:
+   0:	fe010113          	add	sp,sp,-32
+   4:	00050393          	mv	t2,a0
+   8:	00060513          	mv	a0,a2
+   c:	00100613          	li	a2,1
+  10:	00c12623          	sw	a2,12(sp)
+  14:	01512e23          	sw	s5,28(sp)
+  18:	19038613          	add	a2,t2,400
+
+0000001c <.L2>:
+  1c:	00c12a83          	lw	s5,12(sp)
+  20:	00438393          	add	t2,t2,4
+  24:	ff53ae23          	sw	s5,-4(t2)
+  28:	fec39ae3          	bne	t2,a2,1c <.L2>
+  2c:	19058613          	add	a2,a1,400
+
+00000030 <.L3>:
+  30:	00c12383          	lw	t2,12(sp)
+  34:	00458593          	add	a1,a1,4
+  38:	fe75ae23          	sw	t2,-4(a1)
+  3c:	feb61ae3          	bne	a2,a1,30 <.L3>
+  40:	01c12a83          	lw	s5,28(sp)
+  44:	19000613          	li	a2,400
+  48:	00000593          	li	a1,0
+  4c:	02010113          	add	sp,sp,32
+  50:	00000317          	auipc	t1,0x0
+  54:	00030067          	jr	t1 # 50 <.L3+0x20>
+
+Disassembly of section .text.matrix1_init:
+
+00000000 <matrix1_init>:
+   0:	00000637          	lui	a2,0x0
+   4:	000005b7          	lui	a1,0x0
+   8:	00000537          	lui	a0,0x0
+   c:	00060613          	mv	a2,a2
+  10:	00058593          	mv	a1,a1
+  14:	00050513          	mv	a0,a0
+  18:	00000317          	auipc	t1,0x0
+  1c:	00030067          	jr	t1 # 18 <matrix1_init+0x18>
+
+Disassembly of section .text.matrix1_return:
+
+00000000 <matrix1_return>:
+   0:	00000637          	lui	a2,0x0
+   4:	00060613          	mv	a2,a2
+   8:	19060593          	add	a1,a2,400 # 190 <.L13+0x124>
+   c:	00000513          	li	a0,0
+
+00000010 <.L9>:
+  10:	00062383          	lw	t2,0(a2)
+  14:	00460613          	add	a2,a2,4
+  18:	00750533          	add	a0,a0,t2
+  1c:	feb61ae3          	bne	a2,a1,10 <.L9>
+  20:	c1850513          	add	a0,a0,-1000 # fffffc18 <.L13+0xfffffbac>
+  24:	00a03533          	snez	a0,a0
+  28:	40a00533          	neg	a0,a0
+  2c:	00008067          	ret
+
+Disassembly of section .text.matrix1_main:
+
+00000000 <matrix1_main>:
+   0:	00000637          	lui	a2,0x0
+   4:	fd010113          	add	sp,sp,-48
+   8:	00060613          	mv	a2,a2
+   c:	00c12c23          	sw	a2,24(sp)
+  10:	00000637          	lui	a2,0x0
+  14:	00060613          	mv	a2,a2
+  18:	00c12e23          	sw	a2,28(sp)
+  1c:	00000637          	lui	a2,0x0
+  20:	00060613          	mv	a2,a2
+  24:	03512623          	sw	s5,44(sp)
+  28:	03912423          	sw	s9,40(sp)
+  2c:	00000513          	li	a0,0
+  30:	00c12a23          	sw	a2,20(sp)
+
+00000034 <.L12>:
+  34:	01812603          	lw	a2,24(sp)
+  38:	00000593          	li	a1,0
+  3c:	00c50633          	add	a2,a0,a2
+  40:	00c12823          	sw	a2,16(sp)
+  44:	01c12603          	lw	a2,28(sp)
+  48:	00c50633          	add	a2,a0,a2
+  4c:	00c12423          	sw	a2,8(sp)
+
+00000050 <.L14>:
+  50:	00a00613          	li	a2,10
+  54:	02c58633          	mul	a2,a1,a2
+  58:	01412383          	lw	t2,20(sp)
+  5c:	00760633          	add	a2,a2,t2
+  60:	00c12623          	sw	a2,12(sp)
+  64:	00000393          	li	t2,0
+  68:	00000613          	li	a2,0
+
+0000006c <.L13>:
+  6c:	00c12a83          	lw	s5,12(sp)
+  70:	00812c83          	lw	s9,8(sp)
+  74:	00ca8ab3          	add	s5,s5,a2
+  78:	00cc8cb3          	add	s9,s9,a2
+  7c:	000aaa83          	lw	s5,0(s5)
+  80:	000cac83          	lw	s9,0(s9)
+  84:	00460613          	add	a2,a2,4 # 4 <matrix1_main+0x4>
+  88:	039a8ab3          	mul	s5,s5,s9
+  8c:	015383b3          	add	t2,t2,s5
+  90:	02800a93          	li	s5,40
+  94:	fd561ce3          	bne	a2,s5,6c <.L13>
+  98:	01012a83          	lw	s5,16(sp)
+  9c:	00ba8ab3          	add	s5,s5,a1
+  a0:	007aa023          	sw	t2,0(s5)
+  a4:	00458593          	add	a1,a1,4 # 4 <matrix1_main+0x4>
+  a8:	fac594e3          	bne	a1,a2,50 <.L14>
+  ac:	02850513          	add	a0,a0,40
+  b0:	19000613          	li	a2,400
+  b4:	f8c510e3          	bne	a0,a2,34 <.L12>
+  b8:	02c12a83          	lw	s5,44(sp)
+  bc:	02812c83          	lw	s9,40(sp)
+  c0:	03010113          	add	sp,sp,48
+  c4:	00008067          	ret
+
+Disassembly of section .text.tacle_matrix1_original_main:
+
+00000000 <tacle_matrix1_original_main>:
+   0:	ff010113          	add	sp,sp,-16
+   4:	00112623          	sw	ra,12(sp)
+   8:	00000097          	auipc	ra,0x0
+   c:	000080e7          	jalr	ra # 8 <tacle_matrix1_original_main+0x8>
+  10:	00000097          	auipc	ra,0x0
+  14:	000080e7          	jalr	ra # 10 <tacle_matrix1_original_main+0x10>
+  18:	00c12083          	lw	ra,12(sp)
+  1c:	01010113          	add	sp,sp,16
+  20:	00000317          	auipc	t1,0x0
+  24:	00030067          	jr	t1 # 20 <tacle_matrix1_original_main+0x20>
+
+Disassembly of section .text.tacle_output:
+
+00000000 <tacle_output>:
+   0:	00000537          	lui	a0,0x0
+   4:	00050513          	mv	a0,a0
+   8:	00008067          	ret
