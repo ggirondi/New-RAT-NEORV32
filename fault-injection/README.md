@@ -1,6 +1,6 @@
 # RAT on NEORV32: register restriction, pool-size sweeps and fault injection
 
-A framework to apply RAT to programs running
+A framework to apply RAT (Register Allocation Technique, Gava, Reis and Ost) to programs running
 on the [NEORV32](https://github.com/stnolting/neorv32) RISC-V soft-core, measure its cost, and
 evaluate it with fault-injection campaigns in RTL simulation (GHDL) or on an FPGA board.
 
@@ -9,6 +9,8 @@ general-purpose registers. A bit flip in a register that holds no live value is 
 cost is extra loads and stores when values no longer fit in the pool. Here the restriction uses
 the standard `-ffixed-x<n>` option of GCC or Clang, applied to the critical source file only.
 The RAT authors' modified Clang 12 (fastX allocator) is also supported, for comparison.
+
+**Results of the board campaigns so far: [RESULTS.md](RESULTS.md).**
 
 Tested with NEORV32 1.13.0.x, the xPack RISC-V GCC 13/14 toolchain, GHDL, and Vivado for the
 board flow.
@@ -255,3 +257,4 @@ python3 tools/sweep.py bench/pathfinder $NV --cc $CLANG --opt=-O0               
 
 Write `--opt=-O0` with the `=` sign. At -O0 the frame pointer s0 is never forbidden. Fault-injection
 campaigns take the same `CC`/`OPT` environment variables and flags.
+
