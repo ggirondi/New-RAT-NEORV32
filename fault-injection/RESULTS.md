@@ -30,6 +30,28 @@ Builds:
 | dhrystone | ref | 346,561 |  | 3092 | 78.7% | 0.5% | 20.9% | **21.3%** | 1 |  |
 | dhrystone | lu6 | 343,675 | -0.8% | 3092 | 85.3% | 0.4% | 14.3% | **14.7%** | 1.47 | 384 / 178 |
 | dhrystone | af6 | 342,268 | -1.2% | 3092 | 86.0% | 0.3% | 13.7% | **14.0%** | 1.54 | 275 / 49 |
+| CIFAR-10 CNN | ref | 516,038,832 | | 3100 | 47.2% | 13.3% | 39.5% | **52.8%** | 1 | |
+| CIFAR-10 CNN | lu6 | 521,470,924 | +1.1% | 3100 | 54.8% | 12.1% | 33.1% | **45.2%** | 1.16 * | 474 / 238 |
+| CIFAR-10 CNN | af6 | 521,470,884 | +1.1% | 3100 | 54.0% | 12.6% | 33.4% | **46.0%** | 1.13 * | 467 / 258 |
+
+\* CIFAR-10: these raw figures overstate the gain, see the note below; corrected MWTF 1.09 (lu6)
+and 1.07 (af6).
+
+**CIFAR-10, correction for register gp.** The three builds ran in one image. RISC-V code reaches
+small global variables relative to gp, but only those within 2 KB of the address gp points to;
+in this image only the first build's variables (the network outputs) landed there. So the
+reference build used gp and the lu6 and af6 builds did not, an effect of the image layout, not
+of RAT: faults in gp failed 96 times out of 96 in ref and 0 out of 96 in lu6 and af6. With the
+96 faults in gp left out of all three builds:
+
+| Build | Injections | SDC | Timeout | Failure rate | MWTF vs ref | fail→ok / ok→fail |
+|---|---|---|---|---|---|---|
+| ref | 3004 | 12.2% | 39.1% | **51.3%** | 1 | |
+| lu6 | 3004 | 12.5% | 34.2% | **46.6%** | 1.09 | 378 / 238 |
+| af6 | 3004 | 13.0% | 34.5% | **47.5%** | 1.07 | 371 / 258 |
+
+(The dijkstra and dhrystone image is not affected: gp failed on almost every hit in all six
+builds.)
 
 - **Failure rate** = SDC + Timeout over the runs in which the fault was injected (a few runs end
   before their injection time and are not counted). Error margin at 95%: ±1.8 points per build.
@@ -37,10 +59,14 @@ Builds:
   Above 1, the RAT build completes more work between two failures.
 - **fail→ok / ok→fail**: the same fault, outcome in ref versus outcome in the build.
 - Critical code restricted by RAT: `matrix1_main` (matrix1), `pathfinder_kernel` (Pathfinder),
-  `mlp_forward` (MLP); for dijkstra and dhrystone the whole program (legacy port, see
-  [README.md](README.md#2-benchmarks)).
-- dijkstra and dhrystone ran as six campaigns in one image (`tools/fi_multi.sh`): compare builds
-  of the same benchmark with each other.
+  `mlp_forward` (MLP), `arm_convolve_HWC_q7_RGB` (CIFAR-10: the first convolution layer, as in
+  the RAT TNS 2023 paper); for dijkstra and dhrystone the whole program (legacy port, see
+  [README.md](README.md#2-benchmarks)). Faults are always injected over the whole run.
+- dijkstra and dhrystone ran as six campaigns in one image, CIFAR-10 as three in another
+  (`tools/fi_multi.sh`): compare builds of the same benchmark with each other.
+- CIFAR-10: the CNN of the CMSIS-NN 5.7.0 example (the network of the TNS 2023 paper), one
+  inference of the example image per run (about 4.1 s at 125 MHz); a campaign of 3,100 runs takes
+  about 3 hours.
 
 ## Observations
 
@@ -55,6 +81,9 @@ Builds:
   build and caused 1 (dijkstra) and 2 (dhrystone) failures. dhrystone even runs about 1% faster:
   with fewer registers in use, its many short functions save and restore fewer callee-saved
   registers.
+- CIFAR-10: RAT on the first convolution costs only 1.1% in run time and lowers the failure rate
+  by 4-5 points (corrected figures), all of it in timeouts; MWTF 1.07-1.09. The restricted layer
+  is about half of the inference, and the other layers stay unprotected, which limits the gain.
 - sp, gp and ra are never restricted and fail on most hits in every build: they set a floor of
   about 8-9 points in dijkstra and dhrystone, under which RAT alone cannot go.
 - dhrystone prints values that do not depend on its large array, so faults that only corrupt the

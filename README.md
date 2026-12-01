@@ -17,7 +17,7 @@ with fault-injection campaigns on an FPGA.
 
 ## 1. The original work
 
-RAT was proposed by J. Gava and later applied to
+RAT was proposed by J. Gava, R. Reis and L. Ost (IFIP/IEEE VLSI-SoC 2020) and later applied to
 neural-network inference on microcontrollers (IEEE Transactions on Nuclear Science, 2023).
 
 - **Where it acts:** in the compiler's register allocator. The authors modified LLVM's allocators
@@ -101,9 +101,10 @@ Board campaigns (PYNQ-ZU, NEORV32 1.13.0.4, GCC 13.2 -Os, 3,100 runs per build):
 | MLP 196-32-10 (MNIST) | 46.5% → 28.9-29.7% | +40% | 1.12-1.15 |
 | dijkstra | 19.0% → 13.1-14.0% | +4% to +12% | 1.21-1.39 |
 | dhrystone | 21.3% → 14.0-14.7% | -1% | 1.47-1.54 |
+| CIFAR-10 CNN (TNS 2023 network), RAT on conv. 1 | 51.3% → 46.6-47.5% * | +1% | 1.07-1.09 * |
 
 MWTF (mean work to failure) above 1 means the RAT build completes more work between two
-failures, once its longer run time is taken into account. The CIFAR-10 CNN of the 2023 paper is
-ported (`fault-injection/bench/cifar10`); its campaigns are pending.
+failures, once its longer run time is taken into account. \* CIFAR-10: corrected for an effect of
+the image layout on register gp, see [`RESULTS.md`](fault-injection/RESULTS.md).
 
 Start with [`fault-injection/README.md`](fault-injection/README.md).
