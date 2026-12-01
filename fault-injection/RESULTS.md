@@ -68,6 +68,57 @@ builds.)
   inference of the example image per run (about 4.1 s at 125 MHz); a campaign of 3,100 runs takes
   about 3 hours.
 
+## GCC and the RAT authors' Clang compared
+
+The same benchmarks rebuilt with the RAT authors' modified Clang 12 (`clang-12.0.1-rat/`), critical
+file at -Os like the GCC builds (the rest of the program is always built with GCC):
+- **Clang ref**: Clang, no restriction (the reference for the Clang builds).
+- **fastX lu6 / af6**: the authors' allocator (`-mllvm -regalloc=fastX -mllvm -allFuncsf
+  -mllvm -regPoolGPf=...`) on every function of the critical file, pool of 6 (least-used or
+  args-first order, from a profile of the Clang reference). For dijkstra, fastX cannot allocate an
+  args-first pool smaller than 8 (the compiler stops with "ran out of registers").
+- **-ffixed lu6**: Clang with `-ffixed-x<n>`, the GCC mechanism, pool of 6. Clang refuses to
+  forbid argument registers that calls inside the file need, so a0..a7 stay available here
+  (GCC's lu6 builds of these programs could forbid them).
+
+The Clang builds ran as multi-campaign images linked without GP relaxation (no build uses gp), so
+**all rows below leave out the faults in gp** (in the GCC campaigns gp failed on almost every hit).
+Same seed and 3,100 runs per build; MWTF is relative to the reference of the same compiler.
+
+| Benchmark | Compiler | Build | Fault-free cycles | Run time vs ref | Injections | SDC | Timeout | Failure rate | MWTF vs own ref | fail→ok / ok→fail |
+|---|---|---|---|---|---|---|---|---|---|---|
+| dijkstra | GCC 13.2 | ref | 162,095 |  | 2987 | 5.3% | 11.1% | **16.4%** | 1 |  |
+| dijkstra | GCC 13.2 | lu6 | 181,021 | +11.7% | 2987 | 2.6% | 8.7% | **11.3%** | 1.30 | 352 / 200 |
+| dijkstra | GCC 13.2 | af6 | 169,002 | +4.3% | 2987 | 1.3% | 9.0% | **10.3%** | 1.52 | 266 / 85 |
+| dijkstra | Clang 12 | ref | 152,792 |  | 2984 | 2.9% | 22.5% | **25.4%** | 1 |  |
+| dijkstra | Clang 12 | fastX lu6 | 286,091 | +87.2% | 2996 | 0.6% | 7.4% | **8.0%** | 1.70 | 610 / 91 |
+| dijkstra | Clang 12 | fastX af6 (pool 8) | 281,324 | +84.1% | 2996 | 0.6% | 8.6% | **9.2%** | 1.50 | 584 / 101 |
+| dijkstra | Clang 12 | -ffixed lu6 | 152,969 | +0.1% | 2984 | 1.7% | 14.1% | **15.8%** | 1.61 | 522 / 234 |
+| dhrystone | GCC 13.2 | ref | 346,561 |  | 2996 | 0.4% | 18.4% | **18.8%** | 1 |  |
+| dhrystone | GCC 13.2 | lu6 | 343,675 | -0.8% | 2996 | 0.4% | 11.5% | **11.9%** | 1.59 | 384 / 178 |
+| dhrystone | GCC 13.2 | af6 | 342,268 | -1.2% | 2996 | 0.3% | 11.0% | **11.3%** | 1.69 | 275 / 49 |
+| dhrystone | Clang 12 | ref | 295,980 |  | 2996 | 2.4% | 23.9% | **26.3%** | 1 |  |
+| dhrystone | Clang 12 | fastX lu6 | 603,750 | +104.0% | 3000 | 0.2% | 7.1% | **7.3%** | 1.78 | 683 / 112 |
+| dhrystone | Clang 12 | fastX af6 | 601,526 | +103.2% | 3000 | 0.2% | 8.3% | **8.5%** | 1.53 | 614 / 79 |
+| dhrystone | Clang 12 | -ffixed lu6 | 294,615 | -0.5% | 2996 | 0.4% | 14.8% | **15.3%** | 1.73 | 493 / 161 |
+MWTF relative to the **GCC** reference (the work done between two failures, compared across
+compilers):
+
+| Benchmark | GCC ref | GCC lu6 | GCC af6 | Clang ref | Clang fastX lu6 | Clang fastX af6 | Clang -ffixed lu6 |
+|---|---|---|---|---|---|---|---|
+| dijkstra | 1 | 1.30 | 1.53 | 0.68 | 1.16 | 1.03 | 1.10 |
+| dhrystone | 1 | 1.59 | 1.68 | 0.84 | 1.48 | 1.27 | 1.45 |
+
+First observations (matrix1, Pathfinder, MLP and multiply pending):
+- fastX cuts the failure rate the most (25-26% to 7-9%), but doubles the run time: its cost comes
+  from the fast allocator itself, which keeps values in memory between basic blocks; in the
+  emulator a pool of 26 registers costs about as much as a pool of 6.
+- Clang with `-ffixed` reaches about the same gain over its own reference as fastX
+  (MWTF 1.61-1.73), at no run-time cost.
+- The unrestricted Clang code fails more often than the GCC code (25-26% against 16-19%), so
+  across compilers the best builds are GCC's (MWTF 1.53 and 1.68 against the GCC reference),
+  ahead of every Clang build.
+
 ## Observations
 
 - Restricting the registers lowers the failure rate in every case; whether it pays off once the

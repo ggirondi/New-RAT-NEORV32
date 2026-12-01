@@ -17,7 +17,11 @@ Options
   --extra "-DUART_SETUP_4ARGS"        extra flags for the whole program (NEORV32 >= 1.13.1)
   --cc clang --opt=-O0                compiler and optimisation level of the critical file
   --style fastx         use the RAT authors' allocator instead of -ffixed-x (needs their clang:
-                        --cc ~/rat_orig/build/bin/clang --opt=-O0 --style fastx)
+                        --cc ~/rat_orig/build/bin/clang --opt=-Os --style fastx), on KERNEL_FUNC only
+  --style fastx-file    the same allocator on every function of the critical file (-allFuncsf):
+                        the same scope as -ffixed-x, for a GCC / Clang comparison
+  --args N              argument registers never forbidden (default KERNEL_ARGS); clang refuses
+                        -ffixed on argument registers that calls inside the critical file need
 
   --emulator            run the programs in the Unicorn CPU emulator (tools/uc_run.py) instead of
                         GHDL: for long benchmarks (cifar10). Exact instruction counts, profile and
@@ -139,7 +143,10 @@ def main():
     ap.add_argument("--build-only", action="store_true")
     ap.add_argument("--extra", default="")
     ap.add_argument("--cc", default="riscv-none-elf-gcc")
-    ap.add_argument("--style", choices=["ffixed", "fastx"], default="ffixed",
+    ap.add_argument("--args", type=int, default=None,
+                    help="argument registers never forbidden (default: KERNEL_ARGS of bench.conf); "
+                         "clang refuses -ffixed on argument registers that calls inside the file need")
+    ap.add_argument("--style", choices=["ffixed", "fastx", "fastx-file"], default="ffixed",
                     help="ffixed: hide registers with -ffixed-x; fastx: the authors' -regalloc=fastX pool")
     ap.add_argument("--opt", default="-Os")
     ap.add_argument("--results", default=os.path.join(ROOT, "results"))
@@ -152,10 +159,13 @@ def main():
     nv = os.path.abspath(a.neorv32_home)
     c = conf(bench)
     func, nargs = c["KERNEL_FUNC"], int(c.get("KERNEL_ARGS", 0))
+    if a.args is not None:
+        nargs = a.args
     name = os.path.basename(bench.rstrip("/"))
     tag = f"{name}_{a.order}" + ("" if a.cc == "riscv-none-elf-gcc" and a.opt == "-Os"
                                  else f"_{os.path.basename(a.cc)}{a.opt}") + \
-          ("_fastX" if a.style == "fastx" else "")
+          {"ffixed": "", "fastx": "_fastX", "fastx-file": "_fastXfile"}[a.style] + \
+          ("" if a.args is None else f"_args{a.args}")
     outdir = os.path.join(a.results, tag)
     os.makedirs(outdir, exist_ok=True)
     work = os.path.join(outdir, "sim_work")
@@ -209,10 +219,11 @@ def main():
         if n > len(cand):
             continue
         pool, flags = pt.flags_for(prof["table"], nargs, n, a.order, keep_fp)
-        if a.style == "fastx":
+        if a.style in ("fastx", "fastx-file"):
             if n == 0:
                 continue
-            flags = (f"-mllvm -regalloc=fastX -mllvm -funcListf={func} "
+            scope = f"-mllvm -funcListf={func}" if a.style == "fastx" else "-mllvm -allFuncsf"
+            flags = (f"-mllvm -regalloc=fastX {scope} "
                      f"-mllvm -regPoolGPf={','.join(f'X{x}' for x in pool)}")
         names = " ".join(pt.ABI[x] for x in pool) or "-"
         st, msg = build(bench, nv, flags, a)

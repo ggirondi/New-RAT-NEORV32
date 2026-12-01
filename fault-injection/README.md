@@ -40,6 +40,8 @@ fault-injection/
     fi_report.py       classes, failure rate, per-register failures, MWTF comparison
     fi_multi.sh        several campaigns (builds or benchmarks) in one image: one bitstream
     fi_split.py        cut a multi-campaign log into one log per campaign and report each
+    share_ro.py        (fi_multi.sh) units of one benchmark share their read-only tables
+    clang_images.sh    the campaigns again with the RAT authors' Clang/fastX (sweeps + images)
     legacy_shim.h      legacy programs: UART prints into a buffer, C library replacements
     legacy_bench.inc   legacy programs: bench_init/run/check around the original main()
   sim/
@@ -269,3 +271,9 @@ python3 tools/sweep.py bench/pathfinder $NV --cc $CLANG --opt=-O0               
 Write `--opt=-O0` with the `=` sign. At -O0 the frame pointer s0 is never forbidden. Fault-injection
 campaigns take the same `CC`/`OPT` environment variables and flags.
 
+**GCC and Clang comparison.** `tools/clang_images.sh $NV ~/rat_orig/build/bin/clang 3100` runs
+the Clang sweeps in the emulator and builds the multi-campaign images with, per benchmark, the
+Clang reference, fastX lu6 and af6 (`sweep.py --style fastx-file`: the authors' allocator on every
+function of the critical file, the same scope as `-ffixed`) and Clang `-ffixed` lu6 (`--args 8`:
+Clang refuses to forbid argument registers that calls need). Results:
+[RESULTS.md](RESULTS.md#gcc-and-the-rat-authors-clang-compared).

@@ -56,7 +56,13 @@ def load(path):
     if c["runs"]:
         c["start"] = min(c["runs"])             # a part of a split campaign starts later
     if os.path.exists(flags):
-        c["hidden"] = {int(x) for x in re.findall(r"-ffixed-x(\d+)", open(flags).read())}
+        txt = open(flags).read()
+        c["hidden"] = {int(x) for x in re.findall(r"-ffixed-x(\d+)", txt)}
+        pool = re.search(r"-regPoolGPf=([X0-9,]+)", txt)
+        if pool:   # RAT authors' fastX allocator: hidden = outside the pool, except zero, ra, sp,
+                   # gp, tp and a0..a7 (argument registers stay in use for calls)
+            keep = {int(x) for x in re.findall(r"X(\d+)", pool.group(1))} | set(range(0, 5)) | set(range(10, 18))
+            c["hidden"] = set(range(32)) - keep
     return c
 
 

@@ -22,7 +22,7 @@ MAIN=${MAIN:-rat_main.c}
 CC=${CC:-riscv-none-elf-gcc}
 OPT=${OPT:--Os}
 EXTRA=${EXTRA-}
-OTHER_SRC=""; IMEM_KB=32; DMEM_KB=8; KERNEL_CFLAGS=""
+OTHER_SRC=""; IMEM_KB=32; DMEM_KB=8; KERNEL_CFLAGS=""; KERNEL_CFLAGS_GCC=""
 source "$BENCH/bench.conf"
 MARCH=rv32im_zicsr_zifencei
 OBJ="$BENCH/kernel_rat.o"
@@ -31,9 +31,11 @@ IS_CLANG=0
 [[ "$(basename "$CC")" == clang* ]] && IS_CLANG=1
 if [ $IS_CLANG = 1 ]; then
   # older clang (e.g. 12) does not know the _zicsr_zifencei suffixes; the kernel needs neither
-  CCFLAGS="--target=riscv32-unknown-elf -march=${KMARCH:-rv32im} -mabi=ilp32 $OPT -ffreestanding -ffunction-sections -fdata-sections"
+  # the C library headers (string.h, stdio.h) come from the GCC toolchain's newlib
+  NEWLIB_INC="$(dirname "$(command -v riscv-none-elf-gcc)")/../riscv-none-elf/include"
+  CCFLAGS="--target=riscv32-unknown-elf -march=${KMARCH:-rv32im} -mabi=ilp32 $OPT -ffreestanding -ffunction-sections -fdata-sections -isystem $NEWLIB_INC"
 else
-  CCFLAGS="-march=$MARCH -mabi=ilp32 $OPT -ffunction-sections -fdata-sections"
+  CCFLAGS="-march=$MARCH -mabi=ilp32 $OPT -ffunction-sections -fdata-sections $KERNEL_CFLAGS_GCC"
 fi
 if ! $CC $CCFLAGS $KERNEL_CFLAGS $EXTRA $RAT_FLAGS -I"$BENCH" -I"$TOOLS" -I"$NEORV32_HOME/sw/lib/include" \
        -c "$BENCH/$KERNEL_SRC" -o "$OBJ" 2> "$BENCH/kernel_rat.err"; then

@@ -434,18 +434,19 @@ typedef struct record
       } Rec_Type, *Rec_Pointer;
 
 
-// function prototypes
-Enumeration Func_1 (Ch_1_Par_Val, Ch_2_Par_Val);
-Boolean Func_2 (Str_1_Par_Ref, Str_2_Par_Ref);
-Boolean Func_3 (Enum_Par_Val);
-void Proc_1 (Ptr_Val_Par);
-void Proc_2 (Int_Par_Ref);
-void Proc_3 (Ptr_Ref_Par);
+// function prototypes (parameter names removed: a declaration may not list names without
+// types; GCC accepted them with a warning and read them as "()", which is what is written now)
+Enumeration Func_1 ();
+Boolean Func_2 ();
+Boolean Func_3 ();
+void Proc_1 ();
+void Proc_2 ();
+void Proc_3 ();
 void Proc_4 (void);
 void Proc_5 (void);
-void Proc_6 (Enum_Val_Par, Enum_Ref_Par);
-void Proc_7 (Int_1_Par_Val, Int_2_Par_Val, Int_Par_Ref);
-void Proc_8 (Arr_1_Par_Ref, Arr_2_Par_Ref, Int_1_Par_Val, Int_2_Par_Val);
+void Proc_6 ();
+void Proc_7 ();
+void Proc_8 ();
 int strcmp(const char *p1, const char *p2);
 
 #endif // dhrystone_h
