@@ -17,7 +17,7 @@ with fault-injection campaigns on an FPGA.
 
 ## 1. The original work
 
-RAT was proposed by J. Gava, R. Reis and L. Ost (IFIP/IEEE VLSI-SoC 2020) and later applied to
+RAT was proposed by J. Gava (IFIP/IEEE VLSI-SoC 2020) and later applied to
 neural-network inference on microcontrollers (IEEE Transactions on Nuclear Science, 2023).
 
 - **Where it acts:** in the compiler's register allocator. The authors modified LLVM's allocators
