@@ -83,7 +83,8 @@ file at -Os like the GCC builds (the rest of the program is always built with GC
 
 The Clang builds ran as four multi-campaign images linked without GP relaxation (no build uses
 gp), so **all rows leave out the faults in gp** (in the GCC campaigns gp failed on almost every
-hit). Same seed and 3,100 runs per build. multiply has no GCC campaign yet.
+hit). Same seed and 3,100 runs per build. The GCC multiply
+campaign ran in its own image, also without GP relaxation.
 
 | Benchmark | Compiler | Build | Fault-free cycles | Run time vs ref | Injections | SDC | Timeout | Failure rate | MWTF vs own ref | fail→ok / ok→fail |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -124,6 +125,9 @@ hit). Same seed and 3,100 runs per build. multiply has no GCC campaign yet.
 | dhrystone | Clang 12 | fastX lu6 | 603,750 | +104.0% | 3000 | 0.2% | 7.1% | **7.3%** | 1.78 | 683 / 112 |
 | dhrystone | Clang 12 | fastX af6 | 601,526 | +103.2% | 3000 | 0.2% | 8.3% | **8.5%** | 1.53 | 614 / 79 |
 | dhrystone | Clang 12 | -ffixed lu6 | 294,615 | -0.5% | 2996 | 0.4% | 14.8% | **15.3%** | 1.73 | 493 / 161 |
+| multiply | GCC 13.2 | ref | 3,726,425 |  | 3004 | 17.5% | 29.9% | **47.3%** | 1 |  |
+| multiply | GCC 13.2 | lu6 | 9,063,543 | +143.2% | 3004 | 5.0% | 15.1% | **20.1%** | 0.97 | 1227 / 409 |
+| multiply | GCC 13.2 | af6 | 9,063,489 | +143.2% | 3004 | 5.8% | 15.7% | **21.5%** | 0.91 | 787 / 11 |
 | multiply | Clang 12 | ref | 3,768,245 |  | 3004 | 18.8% | 33.8% | **52.6%** | 1 |  |
 | multiply | Clang 12 | fastX lu6 | 9,072,303 | +140.8% | 3004 | 4.0% | 10.6% | **14.6%** | 1.49 | 1385 / 245 |
 | multiply | Clang 12 | fastX af6 | 9,072,249 | +140.8% | 3004 | 4.5% | 11.1% | **15.6%** | 1.40 | 1120 / 10 |
@@ -138,6 +142,7 @@ compilers (above 1 = better than the unrestricted GCC build):
 | MLP | 1.19 | 1.16 | 1.15 | 1.84 | 1.77 | **2.00** |
 | dijkstra | 1.30 | **1.52** | 0.68 | 1.16 | 1.03 (pool 8) | 1.10 |
 | dhrystone | 1.59 | **1.69** | 0.84 | 1.49 | 1.28 | 1.45 |
+| multiply | 0.97 | 0.91 | 0.89 | **1.33** | 1.25 | 0.95 |
 
 What the comparison shows:
 - **fastX lowers the failure rate the most** (to 7-16% in every benchmark) but costs +84% to
@@ -148,11 +153,14 @@ What the comparison shows:
   its own reference: the GCC mechanism works at least as well in Clang as the original allocator,
   without the slowdown, except for multiply (1.06 against 1.40-1.49).
 - **GCC's `-ffixed` builds are slower than Clang's** for the same pool (matrix1 +18%, MLP +40%,
-  against about +1%): Clang's register allocator copes better with a reduced register set.
+  multiply +143%, against about +1%): Clang's register allocator copes better with a reduced
+  register set (for multiply, Clang also keeps a0..a7, see above).
 - **Across compilers**, Clang builds are best for the restricted kernels (Pathfinder, MLP,
   matrix1: up to 2.00 times the work between failures of the GCC reference), GCC builds are best
   for the whole-program benchmarks dijkstra and dhrystone, where the Clang reference code itself
-  fails more often (25-26% against 16-19%).
+  fails more often (25-26% against 16-19%). multiply is the one case where only fastX pays off
+  (1.33): its matrix product needs more registers than a pool of 6, and neither `-ffixed` build
+  gains enough to cover its cost.
 
 ## Observations
 
