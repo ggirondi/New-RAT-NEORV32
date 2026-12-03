@@ -105,9 +105,10 @@ Board campaigns (PYNQ-ZU, NEORV32 1.13.0.4, GCC 13.2 -Os, 3,100 runs per build):
 
 MWTF (mean work to failure) above 1 means the RAT build completes more work between two
 failures, once its longer run time is taken into account. The same campaigns with the RAT authors' Clang
-and fastX allocator are under way; first results (dijkstra, dhrystone): fastX lowers the failure
-rate the most but doubles the run time, Clang with `-ffixed` matches its gain at no cost, and the
-GCC builds give the most work between failures (see `RESULTS.md`). \* CIFAR-10: corrected for an effect of
+12 and fastX allocator (`RESULTS.md`): fastX lowers the failure rate the most but doubles or
+triples the run time; Clang with `-ffixed`, the mechanism used here, reaches a similar gain at
+almost no cost; across compilers the best builds are Clang's for the restricted kernels and GCC's
+for the whole-program benchmarks. \* CIFAR-10: corrected for an effect of
 the image layout on register gp, see [`RESULTS.md`](fault-injection/RESULTS.md).
 
 Start with [`fault-injection/README.md`](fault-injection/README.md).
