@@ -22,7 +22,8 @@
 #   results/fi_clang_2        dhrystone                 ( 4 units, IMEM 32 KB, DMEM 64 KB)
 #   results/fi_clang_3        multiply                  ( 4 units, IMEM 64 KB, DMEM 16 KB)
 #   results/fi_clang_4        dijkstra                  ( 4 units, IMEM 32 KB, DMEM 32 KB)
-#   results/fi_clang_cifar10  cifar10: cref, cfx_lu6, cfx_af6     ( 3 units, about 13 hours at 3100 runs)
+#   results/fi_clang_cifar10  cifar10: cref, cfx_lu6, cfx_af6, cff_lu6 (4 units, IMEM 64 KB, DMEM 64 KB,
+#                             48 RAMB36: needs a larger Pblock; about 19 hours at 3100 runs)
 # Multi-campaign images link without GP relaxation (see fi_multi.sh): no unit uses gp, so compare
 # them with the GCC campaigns leaving out the faults in gp.
 set -euo pipefail
@@ -39,7 +40,7 @@ for b in matrix1 pathfinder mlp dijkstra dhrystone multiply cifar10; do
   $S bench/$b "$NV" $E --style fastx-file --pools 6,8
   $S bench/$b "$NV" $E --style fastx-file --order args-first --pools 6,8
 done
-for b in matrix1 pathfinder mlp; do $S bench/$b "$NV" $E --pools 6; done
+for b in matrix1 pathfinder mlp cifar10; do $S bench/$b "$NV" $E --pools 6; done
 for b in dijkstra dhrystone multiply; do $S bench/$b "$NV" $E --args 8 --pools 6; done
 fi
 
@@ -75,7 +76,9 @@ tools/fi_multi.sh "$NV" "$RUNS" $R/fi_clang_2 board $(units dhrystone _args8)
 tools/fi_multi.sh "$NV" "$RUNS" $R/fi_clang_3 board $(units multiply _args8)
 tools/fi_multi.sh "$NV" "$RUNS" $R/fi_clang_4 board $(units dijkstra _args8)
 fi
-[ "${SKIP_CIFAR:-0}" = 1 ] || tools/fi_multi.sh "$NV" "$CIFAR_RUNS" $R/fi_clang_cifar10 board cifar10_cref=bench/cifar10=- \
-  cifar10_cfx_lu6=bench/cifar10=$(fx cifar10 least-used 6) cifar10_cfx_af6=bench/cifar10=$(fx cifar10 args-first 6)
+# CIFAR-10 needs 48 RAMB36 tiles even for one build: only without (or with a larger) Pblock
+[ "${SKIP_CIFAR:-0}" = 1 ] || BRAM_TILES=144 tools/fi_multi.sh "$NV" "$CIFAR_RUNS" $R/fi_clang_cifar10 board \
+  cifar10_cref=bench/cifar10=- cifar10_cfx_lu6=bench/cifar10=$(fx cifar10 least-used 6) \
+  cifar10_cfx_af6=bench/cifar10=$(fx cifar10 args-first 6) cifar10_cff_lu6=bench/cifar10=$(ff cifar10)
 echo
 echo "Images: $R/fi_clang_1 to $R/fi_clang_4 and (unless SKIP_CIFAR=1) $R/fi_clang_cifar10 (memory sizes above)"

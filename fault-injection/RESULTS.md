@@ -81,7 +81,8 @@ file at -Os like the GCC builds (the rest of the program is always built with GC
   dhrystone and multiply, Clang refuses to forbid argument registers that calls inside the file
   need, so a0..a7 stay available there (GCC's lu6 builds of these programs could forbid them).
 
-The Clang builds ran as four multi-campaign images linked without GP relaxation (no build uses
+The Clang builds ran as five multi-campaign images (CIFAR-10 in its own, with a larger
+Pblock: it needs 48 block-RAM tiles) linked without GP relaxation (no build uses
 gp), so **all rows leave out the faults in gp** (in the GCC campaigns gp failed on almost every
 hit). Same seed and 3,100 runs per build. The GCC multiply
 campaign ran in its own image, also without GP relaxation.
@@ -132,6 +133,13 @@ campaign ran in its own image, also without GP relaxation.
 | multiply | Clang 12 | fastX lu6 | 9,072,303 | +140.8% | 3004 | 4.0% | 10.6% | **14.6%** | 1.49 | 1385 / 245 |
 | multiply | Clang 12 | fastX af6 | 9,072,249 | +140.8% | 3004 | 4.5% | 11.1% | **15.6%** | 1.40 | 1120 / 10 |
 | multiply | Clang 12 | -ffixed lu6 | 3,768,315 | +0.0% | 3004 | 18.2% | 31.2% | **49.4%** | 1.06 | 718 / 622 |
+| CIFAR-10 CNN | GCC 13.2 | ref | 516,038,832 |  | 3004 | 12.2% | 39.1% | **51.3%** | 1 |  |
+| CIFAR-10 CNN | GCC 13.2 | lu6 | 521,470,924 | +1.1% | 3004 | 12.5% | 34.2% | **46.6%** | 1.09 | 378 / 238 |
+| CIFAR-10 CNN | GCC 13.2 | af6 | 521,470,884 | +1.1% | 3004 | 13.0% | 34.5% | **47.5%** | 1.07 | 371 / 258 |
+| CIFAR-10 CNN | Clang 12 | ref | 524,900,274 |  | 3004 | 12.7% | 38.0% | **50.8%** | 1 |  |
+| CIFAR-10 CNN | Clang 12 | fastX lu6 | 696,954,076 | +32.8% | 3004 | 9.8% | 27.3% | **37.1%** | 1.03 | 695 / 283 |
+| CIFAR-10 CNN | Clang 12 | fastX af6 | 696,954,046 | +32.8% | 3004 | 10.0% | 26.9% | **36.9%** | 1.04 | 697 / 280 |
+| CIFAR-10 CNN | Clang 12 | -ffixed lu6 | 539,003,589 | +2.7% | 3004 | 12.2% | 35.3% | **47.4%** | 1.04 | 422 / 321 |
 MWTF relative to the **GCC** reference: the work done between two failures, compared across
 compilers (above 1 = better than the unrestricted GCC build):
 
@@ -143,6 +151,7 @@ compilers (above 1 = better than the unrestricted GCC build):
 | dijkstra | 1.30 | **1.52** | 0.68 | 1.16 | 1.03 (pool 8) | 1.10 |
 | dhrystone | 1.59 | **1.69** | 0.84 | 1.49 | 1.28 | 1.45 |
 | multiply | 0.97 | 0.91 | 0.89 | **1.33** | 1.25 | 0.95 |
+| CIFAR-10 CNN (RAT on conv. 1) | **1.09** | 1.07 | 0.99 | 1.02 | 1.03 | 1.04 |
 
 What the comparison shows:
 - **fastX lowers the failure rate the most** (to 7-16% in every benchmark) but costs +84% to
@@ -155,6 +164,11 @@ What the comparison shows:
 - **GCC's `-ffixed` builds are slower than Clang's** for the same pool (matrix1 +18%, MLP +40%,
   multiply +143%, against about +1%): Clang's register allocator copes better with a reduced
   register set (for multiply, Clang also keeps a0..a7, see above).
+- **CIFAR-10** (RAT on the first convolution, as in the TNS 2023 paper): fastX costs +33% in run
+  time, close to the 32% the authors reported, and lowers the failure rate from 50.8% to 37%
+  (SDC from 12.7% to 9.8%); the slowdown leaves an MWTF of only 1.03-1.04, and every build stays
+  within 1.02-1.09 of the GCC reference: restricting one layer of four limits the gain whatever
+  the compiler or allocator.
 - **Across compilers**, Clang builds are best for the restricted kernels (Pathfinder, MLP,
   matrix1: up to 2.00 times the work between failures of the GCC reference), GCC builds are best
   for the whole-program benchmarks dijkstra and dhrystone, where the Clang reference code itself
