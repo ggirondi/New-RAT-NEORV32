@@ -1,6 +1,6 @@
 # RAT on NEORV32: register restriction, pool-size sweeps and fault injection
 
-A framework to apply RAT (Register Allocation Technique, Gava, Reis and Ost) to programs running
+A framework to apply RAT (Register Allocation Technique, Gava) to programs running
 on the [NEORV32](https://github.com/stnolting/neorv32) RISC-V soft-core, measure its cost, and
 evaluate it with fault-injection campaigns in RTL simulation (GHDL) or on an FPGA board.
 
